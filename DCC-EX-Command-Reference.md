@@ -48,8 +48,10 @@ You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/M
  * **&lt;c&gt; Lower case c**: Displays the instantaneous current on the MAIN Track<br/>
         Returns: **&lt;c CURRENT&gt;**, where CURRENT is the Raw value of the current sense pin
 
- * **&lt;F&gt; Upper case F**: Provides the amount of free memory<br/>
+<!--- 
+* **&lt;F&gt; Upper case F**: Provides the amount of free memory<br/>
         Returns: **&lt;f MEM&gt;**, where MEM is the number of free bytes remaining in the Command Station's SRAM
+-->
 
  * **&lt;e&gt; Lower Case e**: Command to **Erase ALL (turnouts, sensors, and outputs)** definitions from EEPROM<br/> 
         Returns: **&lt;0&gt;** EEPROM Empty
