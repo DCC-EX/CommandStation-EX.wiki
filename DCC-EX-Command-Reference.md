@@ -87,7 +87,7 @@ If the command was successful the serial monitor should reply with : **<T 1 20 1
 
 #### CAB FUNCTIONS ####
 
-**The CAB Functions format** is **<f CAB BYTE1 [BYTE2]>**  
+There are two formats for setting CAB functions, the DCC++ Classic legacy method (maintained for compatibility) and the new DCC++ EX method. Both methods are described here though new applications are encouraged to use the newer <F> command (capital F vs. small f).
 
  * This turns on and off engine decoder functions  
  * F0-F28 (F0 is sometimes called FL)  
@@ -95,9 +95,28 @@ If the command was successful the serial monitor should reply with : **<T 1 20 1
  * current state of engine functions is not stored by the DCC++ CommandStation  
  * All functions Groups get set all at once per NMRA DCC standards  
 
+** CAB Functions format** is **<F CAB FUNC 1|0>**
+
+##### To set functions **F0-F28** on=(1) or off=(0): **<F CAB FUNC 0|1>** #####
+ *  < = Begin DCC++ EX command
+ *  F = (upper case F) This command is for a CAB function ie: Lights, horn, bell  
+ * CAB:  the short (1-127) or long (128-10293) address of the engine decoder
+ * FUNC: the CAB function number (0-28) whose function is defined by your decoder
+ * 0|1: a value of 0 to set the function OFF and 1 to set the function ON
+ * > = End DCC++ EX command
+
+Examples:
+  <F 0 1> Turns the headlight ON
+  <F 0 0> Turns the headlight OFF
+  <F 1 1> Turns the horn ON
+
+
+
+**The Legacy CAB Functions format** is **<f CAB BYTE1 [BYTE2]>**
+
 ##### To set functions **F0-F4** on=(1) or off=(0): **<f CAB BYTE1 [BYTE2]>** #####
  *  < = Begin DCC++ EX command
- *  f = (lower case f) This command is for a CAB,s function ie: Lights, horn, bell  
+ *  f = (lower case f) This command is for a CAB function ie: Lights, horn, bell  
  * CAB:  the short (1-127) or long (128-10293) address of the engine decoder
  * BYTE1:  128 + F1\*1 + F2\*2 + F3\*4 + F4\*8 + F0\*16
   * ADD the ones you want **ON** together
