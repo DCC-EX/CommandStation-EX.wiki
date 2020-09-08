@@ -1,13 +1,15 @@
 ## DCC++ EX Command Reference ##
-[DCC++ EX](https://github.com/DCC-EX/BaseStation-EX) Provides an Application Programming Interface (API) that other applications to send simple text commands that can operate your Command Station. Several "front end" controllers are available or you can easily create your own. Here are some examples:
-  
+[DCC++ EX](https://github.com/DCC-EX/CommandStation-EX) Provides an Application Programming Interface (API) that other applications use to send simple text commands that can operate your Command Station. Several "front end" controllers are available or you can easily create your own. Here are some examples:
+
+* exWebThrottle - Our DCC++ EX browser based throttle using your USB cable
+* Engine Driver - Cellphone App WiFi Throttle  
 * The Command Line from a Serial Monitor like the Arduino Serial Monitor or Putty
 * [DCC++ Controller Software](https://github.com/DccPlusPlus/Controller)
 * [JMRI Railroad ControlSofware](http://www.jmri.org/)  
 
-This reference explains the available command structure, and for commands that provide them, their responses. If you are testing your Command Station or writing your own control program, make sure you have the latest release of the [DCC++ EX Command Station Firmware](https://github.com/DCC-EX/BaseStation-EX).
+This reference explains the available command structure, and for commands that provide them, their responses. If you are testing your Command Station or writing your own control program, make sure you have the latest release of the [DCC++ EX Command Station Firmware](https://github.com/DCC-EX/CommandStation-EX).
 
-You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/Main/Software) or in [PlatformIO](https://github.com/DCC-EX/BaseStation-EX/blob/master/CONTRIBUTING.md) Software from [GitHub](https://github.com/). If you are new to we suggest you star with the [DCC++ EX Webpage](https://dcc-ex.github.io).  
+You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/Main/Software) or in [PlatformIO](https://github.com/DCC-EX/CommandStation-EX/blob/master/CONTRIBUTING.md) Software from [GitHub](https://github.com/). If you are new to we suggest you star with the [DCC++ EX Webpage](https://dcc-ex.com).  
 
 
 ### SINGLE LETTER COMMANDS ###
