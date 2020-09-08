@@ -95,7 +95,7 @@ There are two formats for setting CAB functions, the DCC++ Classic legacy method
  * current state of engine functions is not stored by the DCC++ CommandStation  
  * All functions Groups get set all at once per NMRA DCC standards  
 
-** CAB Functions format** is **<F CAB FUNC 1|0>**
+**CAB Functions format** is **<F CAB FUNC 1|0>**
 
 ##### To set functions **F0-F28** on=(1) or off=(0): **<F CAB FUNC 0|1>** #####
  *  < = Begin DCC++ EX command
