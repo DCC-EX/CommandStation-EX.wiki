@@ -147,8 +147,8 @@ Breakdown for this example **<f 3265 144>**
 **">"** = End DCC++ EX command  
 
 ##### To set functions **F5-F8** on=(1) or off=(0): **<f CAB BYTE1 [BYTE2]>** #####
- * < = Begin DCC++ EX command
- * f = (lower case f) This command is for a CAB,s function.
+ * "<" = Begin DCC++ EX command
+ * "f" = (lower case f) This command is for a CAB,s function.
  * BYTE1:  176 + F5\*1 + F6\*2 + F7\*4 + F8\*8
   * ADD 176 + the ones you want **ON** together
   * Add 1 for F5 ON
@@ -157,11 +157,11 @@ Breakdown for this example **<f 3265 144>**
   * Add 8 for F8 ON
   * 176 Alone Turns OFF **F5-F8**
  * BYTE2:  omitted
- * > = End DCC++ EX command  
+ * ">" = End DCC++ EX command  
 
 ##### To set functions **F9-F12** on=(1) or off=(0): **<f CAB BYTE1 [BYTE2]>** #####
- *  < = Begin DCC++ EX command
- *  f = (lower case f) This command is for a CAB,s function.
+ *  "<" = Begin DCC++ EX command
+ *  "f" = (lower case f) This command is for a CAB,s function.
  * BYTE1:  160 + F9\*1 +F10\*2 + F11\*4 + F12\*8
   * ADD 160 + the ones you want **ON** together
   * Add 1 for F9 ON
@@ -170,11 +170,11 @@ Breakdown for this example **<f 3265 144>**
   * Add 8 for F12 ON
   * 160 Alone Turns OFF **F9-F12**
  * BYTE2:  omitted
- * > = End DCC++ EX command  
+ * ">" = End DCC++ EX command  
 
 ##### To set functions **F13-F20** on=(1) or off=(0): **<f CAB BYTE1 [BYTE2]>** #####
- *  < = Begin DCC++ EX command
- *  f = (lower case f) This command is for a CAB,s function.
+ *  "<" = Begin DCC++ EX command
+ *  "f" = (lower case f) This command is for a CAB,s function.
  * BYTE1: 222 
  * BYTE2: F13\*1 + F14\*2 + F15\*4 + F16\*8 + F17\*16 + F18\*32 + F19\*64 + F20\*128
   * ADD the ones you want **ON** together
@@ -187,11 +187,11 @@ Breakdown for this example **<f 3265 144>**
   * Add 64 for F19 ON
   * Add 128 for F20 ON
   * 0 Alone Turns OFF **F13-F20**
- * > = End DCC++ EX command  
+ * ">" = End DCC++ EX command  
 
 ##### To set functions **F21-F28** on=(1) or off=(0): **<f CAB BYTE1 [BYTE2]>** #####
- *  < = Begin DCC++ EX command
- *  f = (lower case f) This command is for a CAB,s function.
+ *  "<" = Begin DCC++ EX command
+ *  "f" = (lower case f) This command is for a CAB,s function.
  * BYTE1: 223
  * BYTE2: F21\*1 + F22\*2 + F23\*4 + F24\*8 + F25\*16 + F26\*32 + F27\*64 + F28\*128
   * ADD the ones you want **ON** together
@@ -204,7 +204,7 @@ Breakdown for this example **<f 3265 144>**
   * Add 64 for F27 ON
   * Add 128 for F28 ON
   * 0 Alone Turns OFF **F21-F28**
- * > = End DCC++ EX command  
+ * ">" = End DCC++ EX command  
 
 ##### Returns: NONE #####
  * CAB Functions do not have a Return
@@ -220,12 +220,12 @@ All decoders that are not in a engine are accessory decoders including turnouts.
 Besides being defined all turnouts, as well as any other DCC accessories connected in this fashion, can always be operated using the DCC COMMAND STATION Accessory command:
 
 ##### You Controlling a Accessory Decoder** with   **< a ADDRESS SUBADDRESS ACTIVATE > #####
-  * <: Begin DCC++ EX command
-  * a (lower case a) this command is for a Acessory Decoder
+  * "<" = Begin DCC++ EX command
+  * "a" (lower case a) this command is for a Acessory Decoder
   * ADDRESS:  the primary address of the decoder controlling this turnout (0-511)
   * SUBADDRESS: the subaddress of the decoder controlling this turnout (0-3)
   * ACTIVATE: (0) (Deactivate, Off, Unthrown) or (1) (Activate, On, Thrown)
-  * \>: End DCC++ EX command
+  * ">" = End DCC++ EX command
 
  * However, this general command simply sends the appropriate DCC instruction packet to the main tracks to operate connected accessories. It does not store or retain any information regarding the current status of that accessory.
 
