@@ -2,8 +2,11 @@
 [DCC++ EX](https://github.com/DCC-EX/CommandStation-EX) Provides an Application Programming Interface (API) that other applications use to send simple text commands that can operate your Command Station. Several "front end" controllers are available or you can easily create your own. Here are some examples:
 
 * exWebThrottle - Our DCC++ EX browser based throttle using your USB cable
-   [See it and run the web here](https://www.dcc-ex.com/exwebthrottle)
-   [Download and run from your computer] (https://github.com/DCC-EX/exWebThrottle)
+
+    [See it and run from the web here](https://www.dcc-ex.com/exwebthrottle)
+
+    [Download and run from your computer](https://github.com/DCC-EX/exWebThrottle)
+
 * Engine Driver - Cellphone App WiFi Throttle  
 * The Command Line from a Serial Monitor like the Arduino Serial Monitor or Putty
 * [DCC++ Controller Software](https://github.com/DccPlusPlus/Controller)
