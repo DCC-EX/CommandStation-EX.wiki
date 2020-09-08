@@ -22,10 +22,10 @@ You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/M
          Returns: Track power status,Throttle status, Turn-out status, and a version number.
 
  * **&lt;0&gt; Number Zero**: Turn Power **OFF** to tracks (Both Main & Programming).<br/> 
-        Returns: **&lt;p0&gt;** Power to tracks OFF.
+        Returns: **&lt;p0&gt;** Power to tracks OFF. (See extended power command below)
 
  * **&lt;1&gt; Number One**: Turn Power **ON** to tracks (Both Main & Programming).<br/> 
-        Returns: **&lt;p1&gt;**: Power to tracks ON.
+        Returns: **&lt;p1&gt;**: Power to tracks ON. (See extended power command below)
 
  * **&lt;T&gt; Upper Case T**: Lists all defined turnouts.<br/> 
         Returns: **&lt;H ID ADDRESS SUBADDRESS THROW&gt;** for each defined turnout or **&lt;X&gt;** if no turnouts defined.<br/>
@@ -62,7 +62,26 @@ You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/M
   
  * There are a few other Debugging commands in SerialCommand.cpp that should only be used by advanced users (Potentially Harmful if not used correctly).
 
+### Track Power Commands ###
 
+**&lt;0|1&gt;** - Turns power to both tracks on or off
+
+examples:
+
+  **&lt;1&gt;** - Turn power to all tracks on
+
+  **&lt;0&gt;** - Turn power to all tracks off
+  
+
+**&lt;0|1 MAIN|PROG|JOIN&gt;** - Turns power on and off to the MAIN and PROG tracks independently from each other and allows joining the MAIN and PROG tracks together
+
+Examples:
+
+  **&lt;1 MAIN&gt;** - Turns on power just to the MAIN track
+
+  **&lt;0 PROG&gt;** - Turns off power just to the PROG track
+
+  **&lt;1 JOIN&gt;** - Joins both tracks together to be both MAIN
 
 ### Engine Decoder (CAB) Operation Commands ###
 
