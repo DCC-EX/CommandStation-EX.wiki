@@ -92,7 +92,7 @@ Examples:
 Breakdown for this example **<t 1 03 20 1>** is:  
 **"<"** = Start delimiter of a DCC++ EX command. (A space after **<** is not required but acceptable)   
 **"t"** = (lower case t) This command is for a Decoder installed in a engine or simply a "cab".   
-**"1"** = REGISTER: an internal register number, from 1 through MAX\_MAIN\_REGISTERS (Default is 12), to store the DCC++ EX packet used to control this throttle setting (Register "0" is for programming)  
+**"1"** = deprecated. We no longer use this but need something here for compatibility with legacy systems. Enter any number value.
 **"03"** = CAB: the short (1-127) or long (128-10293) address of the engine decoder  (this has to be already programmed in the decoder) See Programming Commands bellow.  
 **"20"** = SPEED: throttle speed from 0-126, or -1 for emergency stop (resets SPEED to 0)  
 **"1"** = DIRECTION: 1=forward, 0=reverse. Setting direction when speed=0 or speed=-1 only effects directionality of cab lighting for a stopped train  
