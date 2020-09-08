@@ -127,9 +127,9 @@ There are two formats for setting CAB functions, the DCC++ Classic legacy method
  * **"&gt;"** = End DCC++ EX command
 
 Examples:
-  <F 0 1> Turns the headlight ON
-  <F 0 0> Turns the headlight OFF
-  <F 1 1> Turns the horn ON
+  <F 3 0 1> Turns the headlight ON for CAB (loco address) 3
+  <F 126 0 0> Turns the headlight OFF for CAB 126
+  <F 1330 1 1> Turns the horn ON for CAB 1330
 
 
 
