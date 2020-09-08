@@ -78,12 +78,12 @@ Breakdown for this example **<t 1 03 20 1>** is:
 **">"** = I am the end of this command  
 
 If the command was successful the serial monitor should reply with : **<T 1 20 1>** meaning :  
-**"<"** = Begin DCC++ EX command  
+**"&lt;"** = Begin DCC++ EX command  
 **"T"** = (upper case T) DCC++ EX Cab command was sent from DCC++ EX Command Station
 **"1"** = register 1 was changed  
 **"20"** = set to speed 20  
 **"1"** = forward direction  
-**">"** = End DCC++ EX command
+**"&gt;"** = End DCC++ EX command
 
 #### CAB FUNCTIONS ####
 
@@ -98,12 +98,12 @@ There are two formats for setting CAB functions, the DCC++ Classic legacy method
 **CAB Functions format** is **<F CAB FUNC 1|0>**
 
 ##### To set functions **F0-F28** on=(1) or off=(0): **<F CAB FUNC 0|1>** #####
- *  **"<"** = Begin DCC++ EX command
+ *  **"&lt;"** = Begin DCC++ EX command
  *  **"F"** = (upper case F) This command is for a CAB function ie: Lights, horn, bell  
  * CAB:  the short (1-127) or long (128-10293) address of the engine decoder
  * FUNC: the CAB function number (0-28) whose function is defined by your decoder
  * 0|1: a value of 0 to set the function OFF and 1 to set the function ON
- * **">"** = End DCC++ EX command
+ * **"&gt;"** = End DCC++ EX command
 
 Examples:
   <F 0 1> Turns the headlight ON
