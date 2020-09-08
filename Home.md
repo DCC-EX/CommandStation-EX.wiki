@@ -1,8 +1,8 @@
-# Welcome to the DCC++ EX BaseStation wiki!
+# Welcome to the DCC++ EX CommandStation wiki!
 
 Be sure to visit the us on the web where we have a lot more information on building a DCC++ EX System:
 
-[DCC++ EX Web Page](https://dcc-ex.github.io "DCC++ EX Web Page")
+[DCC++ EX Web Page](https://www.dcc-ex.com "DCC++ EX Web Page")
 
 There are lots of resources in addition the web page and this Wiki. You can download PDF versions of our manuals HERE.
 
