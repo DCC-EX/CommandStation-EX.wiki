@@ -1,26 +1,26 @@
-# What is DCC? 
+## What is DCC? 
 
 DCC is an acronym for **Digital Command Control**. It is a standard developed by the NMRA (National Model Railroad Association) for controlling model railroads with digital signals. Notice we did not say "controlling model trains", that is because DCC allows you to control anything on your layout from your locomotives and all their features (lights, horn, bell, etc.) to your led lights and signals and even accessories like turnouts (the switches that control which track a train rides on).
 
-# The "Old" Days
+## The "Old" Days
 
 Everyone probably remembers or knows a train set with a transformer that uses DC voltage and polarity to control a trains speed and direction. And that works great for one train, but what happens when you want to control two or three or thirty? What about when a friend or a child visits and you want to run trains with them? That is where DCC comes in.
 
-# How Does DCC Work?
+## How Does DCC Work?
 
 Rather than varying the voltage, a constant power level is applied to the track and "decoders" in each locomotive and accessory read a signal that is encoded into the power on the rails. Each decoder has its own "address" and only responds to commands addressed to it and ignores everything else. In this way you can have a large number of trains and accessories all controlled from the same Command Station.
 
-# What is a DCC Signal?
+## What is a DCC Signal?
 
 DCC creates a bipolar Pulse Width Modulated (PWM) square wave. That means it turns the DC voltage on and off in bursts, or pulses so that each track takes turns being at full positive voltage with reference to the other track. It does this about 10,000 times a second. A short pulse is a "1" and a long pulse is a "0". Ones and zeros make up the binary system by which virtually all computers work. These ones and zeros stand for pieces of information like the address of a locomotive or the position of a switch. They are put together in small "packets" and sent to the track for the decoders to decode. It is very similar to the way a computer network operates. In fact, you can think of all those devices either attached or rolling across your tracks as tiny computers all getting instructions from your Command Station.
 
-# What are the Benefits of DCC (and thereby DCC++ EX)?
+## What are the Benefits of DCC (and thereby DCC++ EX)?
 
 With DCC it is possible for multiple locomotives to be running at different speeds and in different directions all at the same time on the same track! And you can control everything from the palm of your hand using a controller.
 
 DCC is a standard, which means that all of the different products from different manufacturers can all work together. You aren't tied to one manufacturer and as new products come to market, you can add them to your layout.
 
-# What Do I Need?
+## What Do I Need?
 
 The typical DCC System consists of the following pieces:
 
@@ -34,7 +34,7 @@ The typical DCC System consists of the following pieces:
 
 * __Decoder__ - You don't really need a decoder, per say, you just need locomotives and accessories that have them in them. The decoder is what decodes the DCC signal to read commands and then operates the motor, lights and sounds on the loco and turns on and off your accessories. Make sure when purchasing a loco that is "DCC Equipped" and not just "DCC Ready". DCC equipped means it has a DCC decoder installed. DCC ready means it is "plumbed" for a decoder. I other works is has space inside and the wiring or connector, but you would have to buy the decoder separately and install it yourself.
 
-# Learn More
+## Learn More
 -----------
 [Wikipedia DCC](https://en.wikipedia.org/wiki/Digital_Command_Control "Wikipedia DCC")
 
