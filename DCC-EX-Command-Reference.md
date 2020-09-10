@@ -463,7 +463,19 @@ Reads a Configuration Variable from the decoder of an engine on the programming 
 - **CALLBACKNUM**: An arbitrary integer (0-32767) that is ignored by the Command Station and is simply echoed back in the output - useful for external programs that call this function.  
 - **CALLBACKSUB**: A second arbitrary integer (0-32767) that is ignored by the Command Station and is simply echoed back in the output - useful for external programs (e.g. DCC++ EX Interface) that call this function.  
  * Returns: **< r CALLBACKNUM|CALLBACKSUB|CV VALUE>  
- * CV VALUE is a number from 0-255 as read from the requested CV, or -1 if read could not be verified.  
+ * CV VALUE is a number from 0-255 as read from the requested CV, or -1 if read could not be verified. 
+
+### DIAGNOSTICS ###
+
+#### "D" Commands ###
+
+ * **&lt;D CABS&gt;** Shows cab numbers and speed in reminder table.
+ * **&lt;D RAM&gt;** Shows remaining RAM.
+ * **&lt;D ACK 1|0&gt;** Enables ACK diagnostics
+ * **&lt;D CMD 1|0&gt;** Enables Command Parser diagnostics
+ * **&lt;D WIFI 1|0&gt;** Enables Wifi diagnostics
+ * **&lt;D WIT 0|1&gt;** Enables Withrottle diagnostics
+ * **&lt;D TEST|NORMAL&gt;** DCC Signal Diagnostics (See "Diagnosing Issues" for detailed help on this feature)
 
 #### SEND PACKET TO THE TRACK ####
 
