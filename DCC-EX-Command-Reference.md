@@ -475,7 +475,7 @@ Reads a Configuration Variable from the decoder of an engine on the programming 
  * **&lt;D CMD 1|0&gt;** Enables Command Parser diagnostics
  * **&lt;D WIFI 1|0&gt;** Enables Wifi diagnostics
  * **&lt;D WIT 0|1&gt;** Enables Withrottle diagnostics
- * **&lt;D TEST|NORMAL&gt;** DCC Signal Diagnostics (See "Diagnosing Issues" for detailed help on this feature)
+ * **&lt;D TEST|NORMAL&gt;** DCC Signal Diagnostics (See **[Diagnosing Issues](https://github.com/DCC-EX/CommandStation-EX/wiki/Diagnosing-Issues)** for more help)
 
 #### SEND PACKET TO THE TRACK ####
 
