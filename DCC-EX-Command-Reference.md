@@ -1,15 +1,13 @@
 ## DCC++ EX Command Reference ##
 [DCC++ EX](https://github.com/DCC-EX/CommandStation-EX) Provides an Application Programming Interface (API) that other applications use to send simple text commands that can operate your Command Station. Several "front end" controllers are available or you can easily create your own. Here are some examples:
 
-* exWebThrottle - Our DCC++ EX browser based throttle using your USB cable
-
-    [See it and run from the web here](https://www.dcc-ex.com/exwebthrottle)
-
+* exWebThrottle - Our DCC++ EX browser based throttle using your USB cable<br>
+    [See it and run from the web here](https://www.dcc-ex.com/exwebthrottle)<br>
     [Download and run from your computer](https://github.com/DCC-EX/exWebThrottle)
 
 * Engine Driver - Cellphone App WiFi Throttle  
-* The Command Line from a Serial Monitor like the Arduino Serial Monitor or Putty
-* [DCC++ Controller Software](https://github.com/DccPlusPlus/Controller)
+* The Command Line from a Serial Monitor like the Arduino Serial Monitor or Putty<br>
+* [DCC++ Controller Software](https://github.com/DccPlusPlus/Controller)<br>
 * [JMRI Railroad ControlSofware](http://www.jmri.org/)  
 
 This reference explains the available command structure, and for commands that provide them, their responses. If you are testing your Command Station or writing your own control program, make sure you have the latest release of the [DCC++ EX Command Station Firmware](https://github.com/DCC-EX/CommandStation-EX).
@@ -19,48 +17,43 @@ You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/M
 
 ### SINGLE LETTER COMMANDS ###
  * **&lt;s&gt; Lower Case "s"**: DCC++ EX CommandStation Status<br/>
-         Returns: Track power status,Throttle status, Turn-out status, and a version number.
+         RETURNS: Track power status,Throttle status, Turn-out status, and a version number.
 
  * **&lt;0&gt; Number Zero**: Turn Power **OFF** to tracks (Both Main & Programming).<br/> 
-        Returns: **&lt;p0&gt;** Power to tracks OFF. (See extended power command below)
+        RETURNS: **&lt;p0&gt;** Power to tracks OFF. (See extended power command below)
 
  * **&lt;1&gt; Number One**: Turn Power **ON** to tracks (Both Main & Programming).<br/> 
-        Returns: **&lt;p1&gt;**: Power to tracks ON. (See extended power command below)
+        RETURNS: **&lt;p1&gt;**: Power to tracks ON. (See extended power command below)
 
  * **&lt;T&gt; Upper Case T**: Lists all defined turnouts.<br/> 
-        Returns: **&lt;H ID ADDRESS SUBADDRESS THROW&gt;** for each defined turnout or **&lt;X&gt;** if no turnouts defined.<br/>
+        RETURNS: **&lt;H ID ADDRESS SUBADDRESS THROW&gt;** for each defined turnout or **&lt;X&gt;** if no turnouts defined.<br/>
         **ID** - ID assigned to the turnout<br/>
         **ADDRESS, SUBADDRESS** - The two part address of the turnout. See this formula for how the address,subaddress pair is calculated<br/>
         **THROW** - False or a "0" is unthrown. True or "1" is thrown.
 
  * **&lt;S&gt; Upper Case S**: Lists all defined sensors.<br/> 
-        Returns: **&lt;Q ID PIN PULLUP&gt;** for each defined sensor or **&lt;X&gt;** if no sensors defined. 
+        RETURNS: **&lt;Q ID PIN PULLUP&gt;** for each defined sensor or **&lt;X&gt;** if no sensors defined. 
 
  * **&lt;Z&gt; Upper Case Z**: Lists all defined output pins<br/>
-        Returns: **&lt;Y ID PIN IFLAG STATE&gt;** for each defined output pin or **&lt;X&gt;** if no output pins defined
+        RETURNS: **&lt;Y ID PIN IFLAG STATE&gt;** for each defined output pin or **&lt;X&gt;** if no output pins defined
 
  * **&lt;Q&gt; Upper Case Q**: Lists Status of all sensors.<br/>
-        Returns: **&lt;Q ID&gt;** (active) or **&lt;q ID&gt;** (not active)
+        RETURNS: **&lt;Q ID&gt;** (active) or **&lt;q ID&gt;** (not active)
 
  * **&lt;E&gt; Upper case E**: Command to **Store** definitions to EEPROM<br/>
-        Returns: **&lt;e nTurnouts nSensors&gt**
+        RETURNS: **&lt;e nTurnouts nSensors&gt**
 
  * **&lt;c&gt; Lower case c**: Displays the instantaneous current on the MAIN Track<br/>
-        Returns: **&lt;c CURRENT&gt;**, where CURRENT is the Raw value of the current sense pin
-
-<!--- 
-* **&lt;F&gt; Upper case F**: Provides the amount of free memory<br/>
-        Returns: **&lt;f MEM&gt;**, where MEM is the number of free bytes remaining in the Command Station's SRAM
--->
+        RETURNS: **&lt;c CURRENT&gt;**, where CURRENT is the Raw value of the current sense pin
 
  * **&lt;e&gt; Lower Case e**: Command to **Erase ALL (turnouts, sensors, and outputs)** definitions from EEPROM<br/> 
-        Returns: **&lt;0&gt;** EEPROM Empty
+        RETURNS: **&lt;0&gt;** EEPROM Empty
  
      **(NOTE:There is NO Un-Delete)**
  
  * **&lt;D&gt; Upper Case D**: Please See [Diagnostics-&lt;D&gt;-Command Page](https://github.com/DccPlusPlus/BaseStation/wiki/Diagnostics---D---Command)
   
- * There are a few other Debugging commands in SerialCommand.cpp that should only be used by advanced users (Potentially Harmful if not used correctly).
+ * There are a few other Debugging commands that should only be used by advanced users (Potentially Harmful if not used correctly).
 
 ### Track Power Commands ###
 
@@ -68,20 +61,17 @@ You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/M
 
 examples:
 
-  **&lt;1&gt;** - Turn power to all tracks on
-
-  **&lt;0&gt;** - Turn power to all tracks off
+  **&lt;1&gt;** - Turn power to all tracks on<br>
+  **&lt;0&gt;** - Turn power to all tracks off<br>
   
 
 **&lt;0|1 MAIN|PROG|JOIN&gt;** - Turns power on and off to the MAIN and PROG tracks independently from each other and allows joining the MAIN and PROG tracks together
 
 Examples:
 
-  **&lt;1 MAIN&gt;** - Turns on power just to the MAIN track
-
-  **&lt;0 PROG&gt;** - Turns off power just to the PROG track
-
-  **&lt;1 JOIN&gt;** - Joins both tracks together to be both MAIN
+  **&lt;1 MAIN&gt;** - Turns on power just to the MAIN track<br>
+  **&lt;0 PROG&gt;** - Turns off power just to the PROG track<br>
+  **&lt;1 JOIN&gt;** - Joins both tracks together to be both MAIN<br>
 
 ### Engine Decoder (CAB) Operation Commands ###
 
@@ -92,13 +82,13 @@ Examples:
 Breakdown for this example **<t 1 03 20 1>** is:  
 **"<"** = Start delimiter of a DCC++ EX command. (A space after **<** is not required but acceptable)   
 **"t"** = (lower case t) This command is for a Decoder installed in a engine or simply a "cab".   
-**"1"** = deprecated. We no longer use this but need something here for compatibility with legacy systems. Enter any number value.
+**"1"** = deprecated. We no longer use this but need something here for compatibility with legacy systems. Enter any single digit.
 **"03"** = CAB: the short (1-127) or long (128-10293) address of the engine decoder  (this has to be already programmed in the decoder) See Programming Commands bellow.  
 **"20"** = SPEED: throttle speed from 0-126, or -1 for emergency stop (resets SPEED to 0)  
 **"1"** = DIRECTION: 1=forward, 0=reverse. Setting direction when speed=0 or speed=-1 only effects directionality of cab lighting for a stopped train  
 **">"** = I am the end of this command  
 
-If the command was successful the serial monitor should reply with : **<T 1 20 1>** meaning :  
+RETURNS: **<T 1 20 1>** if the command was successful, meaning :  
 **"&lt;"** = Begin DCC++ EX command  
 **"T"** = (upper case T) DCC++ EX Cab command was sent from DCC++ EX Command Station
 **"1"** = register 1 was changed  
@@ -130,7 +120,6 @@ Examples:
   <F 3 0 1> Turns the headlight ON for CAB (loco address) 3
   <F 126 0 0> Turns the headlight OFF for CAB 126
   <F 1330 1 1> Turns the horn ON for CAB 1330
-
 
 
 **The Legacy CAB Functions format** is **<f CAB BYTE1 [BYTE2]>**
@@ -212,7 +201,7 @@ Breakdown for this example **<f 3265 144>**
 
 ##### To set functions **F21-F28** on=(1) or off=(0): **<f CAB BYTE1 [BYTE2]>** #####
  *  "<" = Begin DCC++ EX command
- *  "f" = (lower case f) This command is for a CAB,s function.
+ *  "f" = (lower case f) This command is for a CAB function.
  * BYTE1: 223
  * BYTE2: F21\*1 + F22\*2 + F23\*4 + F24\*8 + F25\*16 + F26\*32 + F27\*64 + F28\*128
   * ADD the ones you want **ON** together
@@ -227,7 +216,7 @@ Breakdown for this example **<f 3265 144>**
   * 0 Alone Turns OFF **F21-F28**
  * ">" = End DCC++ EX command  
 
-##### Returns: NONE #####
+##### RETURNS: NONE #####
  * CAB Functions do not have a Return
  * CAB **Functions** do not get stored in the DCC++ EX CommandStation
  * Each group does not effect the other groups. To turn on F0 and F22 you would need to send two separate commands to the DCC++ EX CommandStation. One for F0 on and another for F22 on. 
@@ -283,24 +272,24 @@ You can also **ERASE everything (turnouts, sensors, and outputs)** stored in the
   >  * 123: The accessory decoders address  
   >  * 3: The turnout is wired to output 3  
   >  * >: End DCC++ EX command  
-  >  DCC-EX should return **< O >**  Meaning Command Sucessful  
+  >  RETURNS: **< O >**  Meaning Command Successful  
   >  Next you would send the following command to the DCC++ EX CommandStation  
   > **< E >**  
   >  * This Command means:  
   >  * <: Begin DCC++ EX command  
   >  * E: (Upper case E) Store (save) this definition to EEPROM  
   >  * >: End DCC++ EX command  
-  >  DCC++ EX should return **< O >**  Meaning Command Successful  
+  >  RETURNS: **< O >**  Meaning Command Successful  
 
 ##### Controlling a Defined Turnout #####
   * Sets turnout ID to either the "thrown"(turned) or "unthrown"(straight) position  
   * The Turnout format is **< T ID THROW >**  
   * ID: The numeric ID (0-32767) That you gave the turnout to control when you defined it. 
   * THROW: 0 (unthrown) or 1 (thrown)  
-  * Returns: < H ID THROW > or < X > if turnout ID does not exist  
+  * RETURNS: < H ID THROW > or < X > if turnout ID does not exist  
 
   > Example Continued from above:  
-  > To throw turnout 10 so a engine can go to the warehouse siding you would send the following command.  
+  > To throw turnout 10 so an engine can go to the warehouse siding you would send the following command.  
   > **< T 10 1 >**  
   >  * This Command means:  
   >  * <: Begin DCC++ EX command  
@@ -308,8 +297,9 @@ You can also **ERASE everything (turnouts, sensors, and outputs)** stored in the
   >  * 10: ID number of the defined turnout I want to control.  
   >  * 1: Set turnout to Thrown (turned, on) position.  
   >  * >: End DCC++ EX command  
-  >  DCC++ EX should return **< H 10 1 >**  Meaning Command Throw turnout 10 was Successful 
-  >  NOTE: This return may list all turnouts and thier directions
+  >  DCC++ EX should return **< H 10 1 >**  Meaning Command Throw turnout 10 was Successful
+  > 
+  >  NOTE: The <T> command by itself with no parameters will list all turnouts and their directions
 
 #### SENSORS ####
 
@@ -326,7 +316,7 @@ To have this sketch monitor one or more Arduino pins for sensor triggers, first 
   * **< S ID >**: Deletes definition of sensor ID  
    * Returns: **< O >** if successful and **< X >** if unsuccessful (e.g. ID does not exist)  
   * **< S >**: Lists all defined sensors  
-   * Returns: **< Q ID PIN PULLUP >** for each defined sensor or <X> if no sensors defined  
+   * RETURNS: **< Q ID PIN PULLUP >** for each defined sensor or <X> if no sensors defined  
 
 **ID**: The numeric ID (0-32767) of the sensor  
 (You pick the ID & They ares shared between Turnouts, Sensors and Outputs)  
@@ -338,7 +328,7 @@ If you later make edits/additions/deletions to the sensor definitions, you must 
 You can also clear **everything (turnouts, sensors, and outputs)** stored in the EEPROM by invoking the **< e >** (lower case e) command.  
 **(There is NO UN-Delete)**  
 
-All sensors defined as per above are repeatedly and sequentially checked within the main loop of this sketch.If a Sensor Pin is found to have transitioned from one state to another, one of the following serial messages are generated:  
+All sensors defined as per above are repeatedly and sequentially checked within the main loop of this sketch. If a Sensor Pin is found to have transitioned from one state to another, one of the following serial messages are generated:  
   * **< Q ID >** - for transition of Sensor ID from HIGH state to LOW state (i.e. the sensor is triggered)  
   * **< q ID >** - for transition of Sensor ID from LOW state to HIGH state (i.e. the sensor is no longer triggered)  
 
@@ -346,7 +336,7 @@ Depending on whether the physical sensor is acting as an "event-trigger" or a "d
 
 #### ARDUINO OUTPUT PINS ####
 
-DCC++ EX CommandStation supports optional OUTPUT control of any unused Arduino Pins for custom purposes. Pins can be activited or de-activated. The default is to set ACTIVE pins HIGH and INACTIVE pins LOW. However, this default behavior can be inverted for any pin in which case ACTIVE=LOW and INACTIVE=HIGH.  
+DCC++ EX CommandStation supports optional OUTPUT control of any unused Arduino Pins for custom purposes. Pins can be activated or de-activated. The default is to set ACTIVE pins HIGH and INACTIVE pins LOW. However, this default behavior can be inverted for any pin in which case ACTIVE=LOW and INACTIVE=HIGH.  
 
 Definitions and state (ACTIVE/INACTIVE) for pins are retained in EEPROM and restored on power-up.  
 The default is to set each defined pin to active or inactive according to its restored state. However, the default behavior can be modified so that any pin can be forced to be either active or inactive upon power-up regardless of its previous state before power-down.  
@@ -357,11 +347,11 @@ To have DCC++ EX CommandStation utilize one or more Arduino pins as custom outpu
 - **< Z ID PIN IFLAG >**: Creates a new output ID, with specified PIN and IFLAG values.  
   * if output ID already exists, it is updated with specificed PIN and IFLAG.  
   * Note: output state will be immediately set to ACTIVE/INACTIVE and pin will be set to HIGH/LOW according to IFLAG value specifcied (see below).  
-  * Returns: **< O >** if successful and **< X >** if unsuccessful (e.g. out of memory).  
+  * RETURNS: **< O >** if successful and **< X >** if unsuccessful (e.g. out of memory).  
 -  **< Z ID >**: Deletes definition of output ID  
-  * Returns: **< O >** if successful and **< X >** if unsuccessful (e.g. ID does not exist)  
+  * RETURNS: **< O >** if successful and **< X >** if unsuccessful (e.g. ID does not exist)  
 - **< Z >**: Lists all defined output pins
-  * Returns: **< Y ID PIN IFLAG STATE >** for each defined output pin or **< X >** if no output pins defined.
+  * RETURNS: **< Y ID PIN IFLAG STATE >** for each defined output pin or **< X >** if no output pins defined.
 
 **ID**: The numeric ID (0-32767) of the output  
 (You pick the ID & They ares shared between Turnouts, Sensors and Outputs)  
@@ -388,7 +378,7 @@ To change the state of outputs that have been defined use:
 
 
 - **< Z ID STATE >**: Sets output ID to either ACTIVE or INACTIVE state  
-- Returns: **< Y ID STATE >**, or **< X >** if output ID does not exist  
+- RETURNS: **< Y ID STATE >**, or **< X >** if output ID does not exist  
   * **ID**: The numeric ID (0-32767) of the defined output to control  
   * **STATE**: The state of the output (0=INACTIVE / 1=ACTIVE)  
 
@@ -400,19 +390,19 @@ When controlled as such, the Arduino updates and stores the direction of each ou
 
 ##### WRITE CV BYTE TO ENGINE DECODER ON MAIN TRACK #####
 
-Writes, without any verification, a Configuration Variable BYTE to the decoder of an engine on the main operations track.  
-
+Writes, without any verification, a Configuration Variable BYTE to the decoder of an engine on the main operations track. 
+ 
 
 
 - Write CV BYTE Format is: **< w CAB CV VALUE >**  
 - **CAB**: The short (1-127) or long (128-10293) address of the engine decoder  
 - **CV**: The number of the Configuration Variable memory location in the decoder to write to (1-1024)  
 - **VALUE**: The value to be written to the Configuration Variable memory location (0-255)  
-- Returns: NONE
+- RETURNS: NONE
 
 ##### WRITE CV BIT TO ENGINE DECODER ON MAIN TRACK #####
 
-Writes, without any verification, a single bit within a Configuration Variable BIT to the decoder of an engine on the main operations track.  
+Writes, without any verification, a single bit within a Configuration Variable BIT to the decoder of an engine on the main operations track. 
 
 
 
@@ -421,7 +411,7 @@ Writes, without any verification, a single bit within a Configuration Variable B
 - **CV**: the number of the Configuration Variable memory location in the decoder to write to (1-1024)  
 - **BIT**: the bit number of the Configurarion Variable regsiter to write (0-7)  
 - **VALUE**: the value of the bit to be written (0-1)  
- * Returns: NONE
+ * RETURNS: NONE
 
 #### PROGRAMMING-PROGRAMMING TRACK ####
 
@@ -436,7 +426,7 @@ Writes, and then verifies, a Configuration Variable BYTE to the decoder of an en
 - **VALUE**: The value to be written to the Configuration Variable memory location (0-255).  
 - **CALLBACKNUM**: An arbitrary integer (0-32767) that is ignored by the Command Station and is simply echoed back in the output - useful for external programs that call this function.  
 - **CALLBACKSUB**: a second arbitrary integer (0-32767) that is ignored by the Command Station and is simply echoed back in the output - useful for external programs (e.g. DCC++ EX Interface) that call this function.  
- * Returns: **< r CALLBACKNUM|CALLBACKSUB|CV Value >**  
+ * RETURNS: **< r CALLBACKNUM|CALLBACKSUB|CV Value >**  
  * CV VALUE: Is a number from 0-255 as read from the requested CV, or -1 if verification read fails.  
 
 ##### WRITE CV BIT TO ENGINE DECODER ON PROGRAMMING TRACK #####
@@ -451,7 +441,7 @@ Writes, and then verifies, a Configuration Variable BIT to the decoder of an eng
 - **VALUE**: The value of the bit to be written (0-1).  
 - **CALLBACKNUM**: An arbitrary integer (0-32767) that is ignored by the Command Station and is simply echoed back in the output - useful for external programs that call this function.  
 - **CALLBACKSUB**: A second arbitrary integer (0-32767) that is ignored by the Command Station and is simply echoed back in the output - useful for external programs (e.g. DCC++ EX Interface) that call this function.  
- * Returns: **< r CALLBACKNUM|CALLBACKSUB|CV BIT VALUE>**  
+ * RETURNS: **< r CALLBACKNUM|CALLBACKSUB|CV BIT VALUE>**  
  * CV VALUE is a number from 0-1 as read from the requested CV bit, or -1 if verification read fails.  
 
 ##### READ CONFIGURATION VARIABLE BYTE FROM ENGINE DECODER ON PROGRAMMING TRACK #####
@@ -462,7 +452,7 @@ Reads a Configuration Variable from the decoder of an engine on the programming 
 - **CV**: The number of the Configuration Variable memory location in the decoder to read from (1-1024).  
 - **CALLBACKNUM**: An arbitrary integer (0-32767) that is ignored by the Command Station and is simply echoed back in the output - useful for external programs that call this function.  
 - **CALLBACKSUB**: A second arbitrary integer (0-32767) that is ignored by the Command Station and is simply echoed back in the output - useful for external programs (e.g. DCC++ EX Interface) that call this function.  
- * Returns: **< r CALLBACKNUM|CALLBACKSUB|CV VALUE>  
+ * RETURNS: **< r CALLBACKNUM|CALLBACKSUB|CV VALUE>**  
  * CV VALUE is a number from 0-255 as read from the requested CV, or -1 if read could not be verified. 
 
 ### DIAGNOSTICS ###
