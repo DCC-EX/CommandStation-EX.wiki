@@ -391,7 +391,6 @@ When controlled as such, the Arduino updates and stores the direction of each ou
 ##### WRITE CV BYTE TO ENGINE DECODER ON MAIN TRACK #####
 
 Writes, without any verification, a Configuration Variable BYTE to the decoder of an engine on the main operations track. 
- 
 
 
 - Write CV BYTE Format is: **< w CAB CV VALUE >**  
@@ -403,7 +402,6 @@ Writes, without any verification, a Configuration Variable BYTE to the decoder o
 ##### WRITE CV BIT TO ENGINE DECODER ON MAIN TRACK #####
 
 Writes, without any verification, a single bit within a Configuration Variable BIT to the decoder of an engine on the main operations track. 
-
 
 
 - Write CV BIT Format is: **< b CAB CV BIT VALUE >**
@@ -454,6 +452,31 @@ Reads a Configuration Variable from the decoder of an engine on the programming 
 - **CALLBACKSUB**: A second arbitrary integer (0-32767) that is ignored by the Command Station and is simply echoed back in the output - useful for external programs (e.g. DCC++ EX Interface) that call this function.  
  * RETURNS: **< r CALLBACKNUM|CALLBACKSUB|CV VALUE>**  
  * CV VALUE is a number from 0-255 as read from the requested CV, or -1 if read could not be verified. 
+
+
+
+##### VERIFY CONFIGURATION VARIABLE BYTE FROM ENGINE DECODER ON PROGRAMMING TRACK #####
+
+This command is designed to offer faster verification of the value held in a CV and can be used instead of the &lt;R&gt; commands. Instead of reading a byte value or looking at each bit, it compares the byte to an expected value. It will attempt to verify the value first, an if it is successful, will return the value as if it was simply "read". If the verify fails, it will perform a read byte command (see above) and return the value read.
+
+- Verify CV BYTE Format is:**&lt;V CV BYTEVALUE&gt;**
+- **CV**: The number of the Configuration Variable memory location in the decoder to read from (1-1024).
+- **BYTEVALUE**: The value of they byte expected to be in the CV
+- RETURNS: **&lt;v CV BYTEVALUE|01&gt;** 
+- BYTEVALUE: reports the value of the byte if the verify was successful. A value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation 
+
+##### VERIFY CONFIGURATION VARIABLE BIT FROM ENGINE DECODER ON PROGRAMMING TRACK #####
+
+This command is designed to offer faster verification of the value held in a CV and can be used instead of the &lt;R&gt; commands. Instead of reading a bit value, it compares the bit to an expected value. It will attempt to verify the value first, an if it is successful, will return the value as if it was simply "read". If the verify fails, it will perform a read bit command (see above) and return the value read.
+
+- Verify CV BIT Format is:**&lt;V CV BIT BITVALUE&gt;**
+- **CV**: The number of the Configuration Variable memory location in the decoder to read from (1-1024).
+- **BIT**: The bit position of the bit in the CV byte being validated (0-7)
+- **BITVALUE**: 0 or 1 indicating the expected value
+- RETURNS: ** &lt;v CV BIT BITVALUE|01&gt; ** A return value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation 
+- BIT: Reports the bit in the CV byte that was verified
+- BI5VALUE: reports the value of the individual bit in the CV byte being verified if the verify was successful. A value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation. 
+
 
 ### DIAGNOSTICS ###
 
