@@ -462,7 +462,7 @@ This command is designed to offer faster verification of the value held in a CV 
 - Verify CV BYTE Format is:**&lt;V CV BYTEVALUE&gt;**
 - **CV**: The number of the Configuration Variable memory location in the decoder to read from (1-1024).
 - **BYTEVALUE**: The value of they byte expected to be in the CV
-- RETURNS: **&lt;v CV BYTEVALUE|01&gt;** 
+- RETURNS: **&lt;v CV BYTEVALUE 0|1&gt;** 
 - BYTEVALUE: reports the value of the byte if the verify was successful. A value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation 
 
 ##### VERIFY CONFIGURATION VARIABLE BIT FROM ENGINE DECODER ON PROGRAMMING TRACK #####
@@ -473,7 +473,7 @@ This command is designed to offer faster verification of the value held in a CV 
 - **CV**: The number of the Configuration Variable memory location in the decoder to read from (1-1024).
 - **BIT**: The bit position of the bit in the CV byte being validated (0-7)
 - **BITVALUE**: 0 or 1 indicating the expected value
-- RETURNS: ** &lt;v CV BIT BITVALUE|01&gt; ** A return value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation 
+- RETURNS: ** &lt;v CV BIT BITVALUE 0|1&gt; ** A return value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation 
 - BIT: Reports the bit in the CV byte that was verified
 - BI5VALUE: reports the value of the individual bit in the CV byte being verified if the verify was successful. A value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation. 
 
