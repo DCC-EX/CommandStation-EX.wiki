@@ -1,0 +1,22 @@
+There are a number of diagnostic facilities under the  ``<D>`` command, most are harmless but caution is advised. 
+These commands can be entered directly via the USB serial console or through a Wifi connection to the command station with a tool such as Telnet or Putty. (links required) 
+ 
+``<D CABS>`` Lists the locomotives which the command station is currently managing.
+
+``<D RAM>`` Displays the free RAM on your Arduino. 
+
+## The following commands turn ON(1) or OFF(0) various diagnostic traces  
+
+``<D ACK ON|OFF>`` trace DCC ACK processing when reading/writing on the prog track.
+   
+``<D CMD ON|OFF>`` trace received JMRI commands.
+
+``<D WIFI ON|OFF>`` trace Wifi protocol AT command conversation between Arduino and Wifi hardware.
+ 
+``<D WIT ON|OFF>`` trace WiThrottle protocol conversation of Engine Driver (or other WiThrottle device).
+ 
+
+
+# CAUTION THE FOLLOWING COMMAND MUST NOT BE USED WITH LOCOS ON THE TRACK. REALLY DON'T, JUST DON'T OK!
+
+``<D DCC SLOW>`` This runs the DCC signal at 512 times slower than normal so you can watch a pretty LED blinking out the DCC waveform. It may be pretty but it could seriously mess with your locos.  Reset with ``<D DCC NORMAL>``.
