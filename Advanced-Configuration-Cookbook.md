@@ -1,6 +1,7 @@
 # Here are some advanced techniques that can be used to resolve interesting problems and integrate with other hardware and software.
 
 In general, these techniques require very little understanding of C++ but some will require programming skills.
+In principle, follow these examples to avoid editing the main bulk of the C++ code so that you are not damaged by upgrades. The code has been designed to be extended by only editing the .ino file and possibly adding new files as needed.   
 
 [Using a non standard Motor Shield configuration](Cookbook-Using-a-non-standard-Motor-Shield-configuration)
 
