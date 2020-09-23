@@ -2,18 +2,18 @@
 
 In general, these techniques require very little understanding of C++ but some will require programming skills.
 
-[Using an alternative Arduino Timer]()
+[Using an alternative Arduino Timer](Cookbook-Using-Alternative-Timer)
 
-[Connecting a secondary command source]()
+[Connecting a secondary command source](Cookbook-Connecting-Secondary-Command-Source)
  
-[Implementing turnouts via radio control]()
+[Implementing turnouts via radio control](Cookbook-Implementing turnouts-via-radio-control)
 
-[HTTP/MQ handling]()
+[HTTP/MQ handling](Cookbook-http-handling)
 
-[Controlling startup power settings]()
+[Controlling startup power settings](Cookbook-startup-power)
 
-[Implementing new <> commands]()
+[Implementing new <> commands](Cookbook-new-commands)
 
-[Implementing turnout information so it can be used in ED without JMRI.]()
+[Implementing turnout information so it can be used in ED without JMRI.](Cookbook-turnouts)
 
-[Signal sync with turnouts]()  
+[Signal sync with turnouts](Cookbook-signal-sync-with-turnouts)  
