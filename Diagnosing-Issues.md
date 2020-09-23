@@ -18,11 +18,12 @@ Yes, we need to start with the basics. If you have 12V DC or less connected to t
 3. Open the Serial Monitor Window in the Arduino IDE and establish communication with the Arduino. You will need to set the serial data rate to 115200 baud and make sure you have . If you see gibberish (garbage characters), this is usually an indication that the baud rate is incorrect. You will also need to make sure you set the other dropdown next to baud rate to "both NL & CR" to send both a new line and carriage return when you enter commands  
 
 ###Testing the Arduino and Base Station code###
+# THIS SECTION WILL NOT WORK PIN 13 IS A PROG TRACK CONTROL PIN ON A STANDARD MOTOR SHIELD 
 
 Next, we are going to utilize the built-in on-board LED attached to pin 13 to test the Arduino and Base Station code. This series of tests only works if you are NOT using pin 13 for any sort of output (using it as an input is okay).  
 
 1. Connect a jumper from pin 13 to whatever pin you have defined (or was already defined in the software) for SIGNAL_ENABLE_PIN_MAIN  
-2. The LED next to pin 13 should go off (or remain off, if it was already off)  
+2. The LED next to pin 13 (SEE ABOVE ) should go off (or remain off, if it was already off)  
 3. Send a **< 1 >** command to turn on track power --- the LED should go on.  
 4. Send a **< 0 >** (that's a zero) command to turn off track power --- the LED should go off.  
 5. Repeat this a few times to check for robustness.  
@@ -39,12 +40,12 @@ Now the fun part -- we are going to test the generation of the DCC signal itself
 
 1. Move the jumper once again so you are now connecting pin 13 to whatever pin is defined as DCC_SIGNAL_PIN_MAIN.  
 2. The LED next to pin 13 should go on, regardless of whether track power is set on (**<1>**) or off (**<0>**). Track power control does not alter the actual DCC signal generation on the Arduino.  
-3. Now send a **< D >** command to the Arduino --- this SLOWS DOWN the entire system clock by a factor of 256, and also slows down the speed of the timers generating the DCC signal.  
+3. Now send a ``<D  DCC SLOW>`` command to the Arduino --- this SLOWS DOWN the entire system clock by a factor of 256, and also slows down the speed of the timers generating the DCC signal.  
 4. The LED next to pin 13 should now be blinking - mostly fast, but sometimes a little slower for just one or a handful of blinks. This is the actual DCC signal. Fast blinks represent a one-bit, slow blinks represent a zero-bit.  
 5. You'll note that once you send the **< D >** command, the Arduino will respond with a message indicating "Entering diagnostic mode..." This is the last communication you will be able to send or receive while the window is open. To re-establish communication and reset the clock speed you will need to close and re-open the serial monitor window, or cycle power on the Arduino, or hit the reset button on the Arduino. But don't do that just yet.  
 6. Repeat the test for for programming track DCC signal by moving the jumper to connect pin 13 to whatever pin is defined as DCC_SIGNAL_PIN_PROG.  
 7. You do not (actually cannot) need to send the **< D >** command again - the Arduino will still be in diagnostic mode unless you've close and re-opened the serial monitor window.  
-8. As before, the pin-13 LED should now be blinking. The program-track DCC signal defaults to the same as the main-track DCC signal when the system first starts so the blinking pattern of ones and zeros should be the same. However on the UNO (but not the MEGA), the entire pattern will be twice as fast for the programming track than for the main track DCC signal. This is not normally the case, but the diagnostic mode can't slow the two signals down to the same rates on the UNO.  
+8. As before, the pin-13 LED should now be blinking. The program-track DCC signal defaults to the same as the main-track DCC signal when the system first starts so the blinking pattern of ones and zeros should be the same. 
 
 If either of these tests fail, first review the DCCpp_Uno.h file to make sure you are indeed testing the right pins and matching DCC_SIGNAL_PIN_MAIN and DCC_SIGNAL_PIN_PROG. If you are and one or both of these pins is not causing the pin-13 LED to blink, then that suggests there is something wrong with the Arduino timers or interrupts. But before drawing that conclusion, run the entire test a few more times to double-check, since the new diagnostic command is...well, new.  
 
