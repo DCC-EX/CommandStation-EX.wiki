@@ -2,6 +2,8 @@
 
 In general, these techniques require very little understanding of C++ but some will require programming skills.
 
+[Using a non standard Motor Shield configuration](Cookbook-Using-a-non-standard-Motor-Shield-configuration)
+
 [Using an alternative Arduino Timer](Cookbook-Using-Alternative-Timer)
 
 [Connecting a secondary command source](Cookbook-Connecting-Secondary-Command-Source)
