@@ -22,6 +22,8 @@ There are lots of resources in addition the web page and this Wiki. You can down
 
 **[DCC++ BaseStation Commands](https://github.com/DCC-EX/CommandStation-EX/wiki/Commands-for-DCC-EX--CommandStation)** - Descriptions of the DCC++ BaseStation Commands.  
 
+**[Advanced Configuration Cook-book](https://github.com/DCC-EX/CommandStation-EX/wiki/Advanced-Configuration Cookbook)** - A collection of advanced features and techniques for integrating with other systems.  
+
 ## Pages of Importance and Links
 
  - This [DCC++ WIKI](https://github.com/DCC-EX/CommandStation-EX/wiki)  
