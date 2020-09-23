@@ -72,6 +72,8 @@ Examples:
   **&lt;1 MAIN&gt;** - Turns on power just to the MAIN track<br>
   **&lt;0 PROG&gt;** - Turns off power just to the PROG track<br>
   **&lt;1 JOIN&gt;** - Joins both tracks together to be both MAIN<br>
+_Important Note: The use of the JOIN function ensures that the DCC signal for the MAIN track is also sent to the PROG track. This allows the priog track to act as a siding (or similar) in the main layout. However, it is important that the prog track wiring be in the same phase as the main track i.e. when the left rail is high on MAIN, it is also high on PROG. You may have to swap the wires to your prog track to make this work.
+In some split motor shield hardware configurations JOIN will never work, sorry.  
 
 ### Engine Decoder (CAB) Operation Commands ###
 
@@ -103,8 +105,10 @@ There are two formats for setting CAB functions, the DCC++ Classic legacy method
  * This turns on and off engine decoder functions  
  * F0-F28 (F0 is sometimes called FL)  
  * NOTE: setting requests are transmitted directly to mobile engine decoder   
- * current state of engine functions is not stored by the DCC++ CommandStation  
- * All functions Groups get set all at once per NMRA DCC standards  
+ * current state of engine functions (as known by commands issued since power on)  IS stored by the CommandStation  
+ * All functions within a group get set all at once per NMRA DCC standards.
+ * Using the new F command, the command station knows about the previous
+settings in the same group and will not, for example, unset F2 because you change F1. If however, you have never set F2, then changing F1 WILL unset F2.     
 
 **CAB Functions format** is **<F CAB FUNC 1|0>**
 
@@ -462,7 +466,7 @@ This command is designed to offer faster verification of the value held in a CV 
 - Verify CV BYTE Format is:**&lt;V CV BYTEVALUE&gt;**
 - **CV**: The number of the Configuration Variable memory location in the decoder to read from (1-1024).
 - **BYTEVALUE**: The value of they byte expected to be in the CV
-- RETURNS: **&lt;v CV BYTEVALUE 0|1&gt;** 
+- RETURNS: **&lt;v CV BYTEVALUE&gt;** 
 - BYTEVALUE: reports the value of the byte if the verify was successful. A value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation 
 
 ##### VERIFY CONFIGURATION VARIABLE BIT FROM ENGINE DECODER ON PROGRAMMING TRACK #####
@@ -473,7 +477,7 @@ This command is designed to offer faster verification of the value held in a CV 
 - **CV**: The number of the Configuration Variable memory location in the decoder to read from (1-1024).
 - **BIT**: The bit position of the bit in the CV byte being validated (0-7)
 - **BITVALUE**: 0 or 1 indicating the expected value
-- RETURNS: ** &lt;v CV BIT BITVALUE 0|1&gt; ** A return value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation 
+- RETURNS: ** &lt;v CV BIT BITVALUE&gt; ** A return value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation 
 - BIT: Reports the bit in the CV byte that was verified
 - BI5VALUE: reports the value of the individual bit in the CV byte being verified if the verify was successful. A value of -1 indicates a fault condition such as no loco, no power, no ACK etc., not a bad validation. 
 
