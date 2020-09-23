@@ -6,7 +6,7 @@ In general, these techniques require very little understanding of C++ but some w
 
 [Connecting a secondary command source](Cookbook-Connecting-Secondary-Command-Source)
  
-[Implementing turnouts via radio control](Cookbook-Implementing turnouts-via-radio-control)
+[Implementing turnouts via radio control](Cookbook-Implementing-turnouts-via-radio-control)
 
 [HTTP/MQ handling](Cookbook-http-handling)
 
