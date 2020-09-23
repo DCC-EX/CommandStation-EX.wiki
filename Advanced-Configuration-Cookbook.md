@@ -11,14 +11,14 @@ In principle, follow these examples to avoid editing the main bulk of the C++ co
 
 [Connecting a secondary command source](Cookbook-Connecting-Secondary-Command-Source)
  
-[Implementing turnouts via radio control](Cookbook-Implementing-turnouts-via-radio-control)
+[[Implementing turnouts via radio control]]
 
-[HTTP/MQ handling](Cookbook-http-handling)
+[[HTTP/MQ handling]]
 
 [Controlling startup power settings](Cookbook-startup-power)
 
-[Implementing new <> commands](Cookbook-new-commands)
+[[Implementing new \<\> commands]]
 
-[Implementing turnout information so it can be used in ED without JMRI.](Cookbook-turnouts)
+[[Implementing turnouts]]  so they can be used in Engine Driver without JMRI.
 
-[Signal sync with turnouts](Cookbook-signal-sync-with-turnouts)  
+[[Signal sync with turnouts]] 
