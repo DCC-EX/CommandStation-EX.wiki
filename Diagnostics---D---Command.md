@@ -15,7 +15,13 @@ These commands can be entered directly via the USB serial console or through a W
  
 ``<D WIT ON|OFF>`` trace WiThrottle protocol conversation of Engine Driver (or other WiThrottle device).
  
+## The following command might help in exceptional circumstances
 
+``<D PROGBOOST>``  When the programming track is switched on with ``<1>`` or ``<1 PROG>`` it will normally be restricted
+to 250mA according to NMRA standards. Some loco decoders require more than this, especially sound versions. ``<D PROGBOOST>``
+temporarily removes this limit to allow the decoder more power. The normal limit will be re-imposed when the programming track
+is switched off with ``<0>`` or ``<0 PROG>``.
+  
 
 # CAUTION THE FOLLOWING COMMAND MUST NOT BE USED WITH LOCOS ON THE TRACK. REALLY DON'T, JUST DON'T OK!
 
