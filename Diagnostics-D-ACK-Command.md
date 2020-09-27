@@ -1,4 +1,4 @@
-When the ACK processing on the prog track does not work as expected, you may want to use the ``D ACK ON`` command in a serial command window. This is an example how to read CV8 with diagnostics on:
+When the ACK processing on the prog track does not work as expected, you may want to use the ``D ACK ON`` command in a serial command window. This is an example how to read CV8 with diagnostics on. You enter the first 2 lines. DCC-EX does not echo what you write, your serial command window may. With diag on you get the extra 11 lines of output. The last line is the answer, CV8=145:
 
 ```
 <D ACK ON>
