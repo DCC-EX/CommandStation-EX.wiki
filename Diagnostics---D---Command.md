@@ -10,7 +10,7 @@ These commands can be entered directly via the USB serial console or through a W
 
 ## The following commands turn ON(1) or OFF(0) various diagnostic traces  
 
-``<D ACK ON|OFF>`` trace DCC ACK processing when reading/writing on the prog track.
+``<D ACK ON|OFF>`` trace DCC ACK processing when reading/writing on the prog track. [[Diagnostics D ACK Command]]
    
 ``<D CMD ON|OFF>`` trace received JMRI commands.
 
