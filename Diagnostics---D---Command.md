@@ -1,5 +1,8 @@
-There are a number of diagnostic facilities under the  ``<D>`` command, most are harmless but caution is advised. 
-These commands can be entered directly via the USB serial console or through a Wifi connection to the command station with a tool such as Telnet or Putty. (links required) 
+There are a number of diagnostic facilities under the  ``<D>`` command, most are harmless but caution is advised.
+
+**The ``<D>`` commands are intended for diagnostics only which means that their behaviour can change from one release to another without warning**
+
+These commands can be entered directly via the USB serial console or through a Wifi connection to the command station with a tool such as Telnet or Putty. JMRI includes the DCC++ traffic monitor which lets you insert DCC++ serial commands as well. (links required) 
  
 ``<D CABS>`` Lists the locomotives which the command station is currently managing.
 
