@@ -16,87 +16,88 @@ You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/M
 
 
 ### SINGLE LETTER COMMANDS ###
- * **&lt;s&gt; Lower Case "s"**: DCC++ EX CommandStation Status<br/>
+ * **``<s>`` Lower Case "s"**: DCC++ EX CommandStation Status<br/>
          RETURNS: Track power status,Throttle status, Turn-out status, and a version number.
 
- * **&lt;0&gt; Number Zero**: Turn Power **OFF** to tracks (Both Main & Programming).<br/> 
-        RETURNS: **&lt;p0&gt;** Power to tracks OFF. (See extended power command below)
+ * **``<0>`` Number Zero**: Turn Power **OFF** to tracks (Both Main & Programming).<br/> 
+        RETURNS: **``<p0>``** Power to tracks OFF. (See extended power command below)
 
- * **&lt;1&gt; Number One**: Turn Power **ON** to tracks (Both Main & Programming).<br/> 
-        RETURNS: **&lt;p1&gt;**: Power to tracks ON. (See extended power command below)
+ * **``<1>`` Number One**: Turn Power **ON** to tracks (Both Main & Programming).<br/> 
+        RETURNS: **``<p1>``**: Power to tracks ON. (See extended power command below)
 
- * **&lt;T&gt; Upper Case T**: Lists all defined turnouts.<br/> 
-        RETURNS: **&lt;H ID ADDRESS SUBADDRESS THROW&gt;** for each defined turnout or **&lt;X&gt;** if no turnouts defined.<br/>
+ * **``<T>`` Upper Case T**: Lists all defined turnouts.<br/> 
+        RETURNS: **``<H ID ADDRESS SUBADDRESS THROW>``** for each defined turnout or **``<X>``** if no turnouts defined.<br/>
         **ID** - ID assigned to the turnout<br/>
         **ADDRESS, SUBADDRESS** - The two part address of the turnout. See this formula for how the address,subaddress pair is calculated<br/>
         **THROW** - False or a "0" is unthrown. True or "1" is thrown.
 
- * **&lt;S&gt; Upper Case S**: Lists all defined sensors.<br/> 
-        RETURNS: **&lt;Q ID PIN PULLUP&gt;** for each defined sensor or **&lt;X&gt;** if no sensors defined. 
+ * **``<S>`` Upper Case S**: Lists all defined sensors.<br/> 
+        RETURNS: **``<Q ID PIN PULLUP>** for each defined sensor or **``<X>``** if no sensors defined. 
 
- * **&lt;Z&gt; Upper Case Z**: Lists all defined output pins<br/>
-        RETURNS: **&lt;Y ID PIN IFLAG STATE&gt;** for each defined output pin or **&lt;X&gt;** if no output pins defined
+ * **``<Z>`` Upper Case Z**: Lists all defined output pins<br/>
+        RETURNS: **``<Y ID PIN IFLAG STATE>``** for each defined output pin or **``<X>``** if no output pins defined
 
- * **&lt;Q&gt; Upper Case Q**: Lists Status of all sensors.<br/>
-        RETURNS: **&lt;Q ID&gt;** (active) or **&lt;q ID&gt;** (not active)
+ * **``<Q>`` Upper Case Q**: Lists Status of all sensors.<br/>
+        RETURNS: **``<Q ID>``** (active) or **``<q ID>``** (not active)
 
- * **&lt;E&gt; Upper case E**: Command to **Store** definitions to EEPROM<br/>
-        RETURNS: **&lt;e nTurnouts nSensors&gt**
+ * **``<E>`` Upper case E**: Command to **Store** definitions to EEPROM<br/>
+        RETURNS: **``<e nTurnouts nSensors>``**
 
- * **&lt;c&gt; Lower case c**: Displays the instantaneous current on the MAIN Track<br/>
-        RETURNS: **&lt;c CURRENT&gt;**, where CURRENT is the Raw value of the current sense pin
+ * **``<c>`` Lower case c**: Displays the instantaneous current on the MAIN Track<br/>
+        RETURNS: **``<c CURRENT>``**, where CURRENT is the Raw value of the current sense pin
 
- * **&lt;e&gt; Lower Case e**: Command to **Erase ALL (turnouts, sensors, and outputs)** definitions from EEPROM<br/> 
-        RETURNS: **&lt;0&gt;** EEPROM Empty
+ * **``<e>`` Lower Case e**: Command to **Erase ALL (turnouts, sensors, and outputs)** definitions from EEPROM<br/> 
+        RETURNS: **``<0>``** EEPROM Empty
  
      **(NOTE:There is NO Un-Delete)**
  
- * **&lt;D&gt; Upper Case D**: Please See [Diagnostics-&lt;D&gt;-Command Page](https://github.com/DccPlusPlus/BaseStation/wiki/Diagnostics---D---Command)
+ * **``<D>`` Upper Case D**: Please See [Diagnostics-``<D>``-Command Page](https://github.com/DccPlusPlus/BaseStation/wiki/Diagnostics---D---Command)
   
  * There are a few other Debugging commands that should only be used by advanced users (Potentially Harmful if not used correctly).
 
 ### Track Power Commands ###
 
-**&lt;0|1&gt;** - Turns power to both tracks on or off
+**``<0|1>``** - Turns power to both tracks on or off
 
 examples:
 
-  **&lt;1&gt;** - Turn power to all tracks on<br>
-  **&lt;0&gt;** - Turn power to all tracks off<br>
+  **``<1>``** - Turn power to all tracks on<br>
+  **``<0>``** - Turn power to all tracks off<br>
   
 
-**&lt;0|1 MAIN|PROG|JOIN&gt;** - Turns power on and off to the MAIN and PROG tracks independently from each other and allows joining the MAIN and PROG tracks together
+**``<0|1 MAIN|PROG|JOIN>``** - Turns power on and off to the MAIN and PROG tracks independently from each other and allows joining the MAIN and PROG tracks together
 
 Examples:
 
-  **&lt;1 MAIN&gt;** - Turns on power just to the MAIN track<br>
-  **&lt;0 PROG&gt;** - Turns off power just to the PROG track<br>
-  **&lt;1 JOIN&gt;** - Joins both tracks together to be both MAIN<br>
-_Important Note: The use of the JOIN function ensures that the DCC signal for the MAIN track is also sent to the PROG track. This allows the priog track to act as a siding (or similar) in the main layout. However, it is important that the prog track wiring be in the same phase as the main track i.e. when the left rail is high on MAIN, it is also high on PROG. You may have to swap the wires to your prog track to make this work.
-In some split motor shield hardware configurations JOIN will never work, sorry.  
+  **``<1 MAIN>``** - Turns on power just to the MAIN track<br>
+  **``<0 PROG>``** - Turns off power just to the PROG track<br>
+  **``<1 JOIN>``** - Joins both tracks together to be both MAIN<br>
+_Important Note: The use of the JOIN function ensures that the DCC signal for the MAIN track is also sent to the PROG track. This allows the prog track to act as a siding (or similar) in the main layout. However, it is important that the prog track wiring be in the same phase as the main track i.e. when the left rail is high on MAIN, it is also high on PROG. You may have to swap the wires to your prog track to make this work.
+
+NOTE: In some split motor shield hardware configurations JOIN will not be able to work.  
 
 ### Engine Decoder (CAB) Operation Commands ###
 
 #### THROTTLE ####
 
-**The CAB throttle format**  is **&lt;t REGISTER CAB SPEED DIRECTION&gt;**.  
+**The CAB throttle format**  is **``<t REGISTER CAB SPEED DIRECTION>``**.  
 
-Breakdown for this example **<t 1 03 20 1>** is:  
-**"<"** = Start delimiter of a DCC++ EX command. (A space after **<** is not required but acceptable)   
-**"t"** = (lower case t) This command is for a Decoder installed in a engine or simply a "cab".   
-**"1"** = deprecated. We no longer use this but need something here for compatibility with legacy systems. Enter any single digit.
-**"03"** = CAB: the short (1-127) or long (128-10293) address of the engine decoder  (this has to be already programmed in the decoder) See Programming Commands bellow.  
-**"20"** = SPEED: throttle speed from 0-126, or -1 for emergency stop (resets SPEED to 0)  
-**"1"** = DIRECTION: 1=forward, 0=reverse. Setting direction when speed=0 or speed=-1 only effects directionality of cab lighting for a stopped train  
-**">"** = I am the end of this command  
+Breakdown for this example **``<t 1 03 20 1>``** is:  
+**``<``** = Start delimiter of a DCC++ EX command. (A space after **<** is not required but acceptable)   
+**``t``** = (lower case t) This command is for a Decoder installed in a engine or simply a "cab".   
+**``1``** = deprecated. We no longer use this but need something here for compatibility with legacy systems. Enter any single digit.
+**``03``** = CAB: the short (1-127) or long (128-10293) address of the engine decoder  (this has to be already programmed in the decoder) See Programming Commands bellow.  
+**``20``** = SPEED: throttle speed from 0-126, or -1 for emergency stop (resets SPEED to 0)  
+**``1``** = DIRECTION: 1=forward, 0=reverse. Setting direction when speed=0 or speed=-1 only effects directionality of cab lighting for a stopped train  
+**``>``** = I am the end of this command  
 
-RETURNS: **<T 1 20 1>** if the command was successful, meaning :  
-**"&lt;"** = Begin DCC++ EX command  
-**"T"** = (upper case T) DCC++ EX Cab command was sent from DCC++ EX Command Station
-**"1"** = register 1 was changed  
-**"20"** = set to speed 20  
-**"1"** = forward direction  
-**"&gt;"** = End DCC++ EX command
+RETURNS: **``<T 1 20 1>``** if the command was successful, meaning :  
+**``<``** = Begin DCC++ EX command  
+**``T``** = (upper case T) DCC++ EX Cab command was sent from DCC++ EX Command Station
+**``1``** = register 1 was changed  
+**``20``** = set to speed 20  
+**``1``** = forward direction  
+**``<``** = End DCC++ EX command
 
 #### CAB FUNCTIONS ####
 
@@ -110,15 +111,15 @@ There are two formats for setting CAB functions, the DCC++ Classic legacy method
  * Using the new F command, the command station knows about the previous
 settings in the same group and will not, for example, unset F2 because you change F1. If however, you have never set F2, then changing F1 WILL unset F2.     
 
-**CAB Functions format** is **<F CAB FUNC 1|0>**
+**CAB Functions format** is **``<F CAB FUNC 1|0>``**
 
-##### To set functions **F0-F28** on=(1) or off=(0): **<F CAB FUNC 0|1>** #####
- *  **"&lt;"** = Begin DCC++ EX command
- *  **"F"** = (upper case F) This command is for a CAB function ie: Lights, horn, bell  
- * CAB:  the short (1-127) or long (128-10293) address of the engine decoder
- * FUNC: the CAB function number (0-28) whose function is defined by your decoder
- * 0|1: a value of 0 to set the function OFF and 1 to set the function ON
- * **"&gt;"** = End DCC++ EX command
+##### To set functions **F0-F28** on=(1) or off=(0): **``<F CAB FUNC 0|1>``** #####
+ *  **``<``** = Begin DCC++ EX command
+ *  **``F``** = (upper case F) This command is for a CAB function ie: Lights, horn, bell  
+ * ``CAB``:  the short (1-127) or long (128-10293) address of the engine decoder
+ * ``FUNC``: the CAB function number (0-28) whose function is defined by your decoder
+ * ``0|1``: a value of 0 to set the function OFF and 1 to set the function ON
+ * **``>``** = End DCC++ EX command
 
 Examples:
   <F 3 0 1> Turns the headlight ON for CAB (loco address) 3
@@ -126,13 +127,13 @@ Examples:
   <F 1330 1 1> Turns the horn ON for CAB 1330
 
 
-**The Legacy CAB Functions format** is **<f CAB BYTE1 [BYTE2]>**
+**The Legacy CAB Functions format** is **``<f CAB BYTE1 [BYTE2]>``**
 
-##### To set functions **F0-F4** on=(1) or off=(0): **<f CAB BYTE1 [BYTE2]>** #####
- *  < = Begin DCC++ EX command
- *  f = (lower case f) This command is for a CAB function ie: Lights, horn, bell  
- * CAB:  the short (1-127) or long (128-10293) address of the engine decoder
- * BYTE1:  128 + F1\*1 + F2\*2 + F3\*4 + F4\*8 + F0\*16
+##### To set functions **F0-F4** on=(1) or off=(0): **``<f CAB BYTE1 [BYTE2]>``** #####
+ *  ``<`` = Begin DCC++ EX command
+ *  ``f`` = (lower case f) This command is for a CAB function ie: Lights, horn, bell  
+ * ``CAB``:  the short (1-127) or long (128-10293) address of the engine decoder
+ * ``BYTE1``:  128 + F1\*1 + F2\*2 + F3\*4 + F4\*8 + F0\*16
   * ADD the ones you want **ON** together
   * Add 1 for F1 ON
   * Add 2 for F2 ON
@@ -140,8 +141,8 @@ Examples:
   * Add 8 for F4 ON
   * Add 16 for F0 ON
   * 128 Alone Turns OFF **F0-F4**
- * BYTE2:  omitted
- * \> = End DCC++ EX command
+ * ``BYTE2``:  omitted
+ * ``>`` = End DCC++ EX command
   > To make BYTE1 add the values of what you want ON together,  
   > the ones that you want OFF do not get added to the base value of 128.  
   > F0 (Light)=16, F1 (Bell)=1, F2 (Horn)=2, F3=4, F4=8  
@@ -153,25 +154,25 @@ Examples:
 
   > If light is on (144), Then you turn on bell with light (145), Bell back off but light on (144)  
 
-Breakdown for this example **<f 3265 144>**  
-**"<"** = Begin DCC++ EX command  
-**"f"** = (lower case f) This command is for a CAB,s function ie: Lights, horn, bell  
-**"3265"** = CAB: the short (1-127) or long (128-10293) address of the engine decoder  
-**"144"** = Turn on headlight  
-**">"** = End DCC++ EX command  
+Breakdown for this example **``<f 3265 144>``**  
+**``<``** = Begin DCC++ EX command  
+**``f``** = (lower case f) This command is for a CAB,s function ie: Lights, horn, bell  
+**``3265``** = CAB: the short (1-127) or long (128-10293) address of the engine decoder  
+**``144``** = Turn on headlight  
+**``>``** = End DCC++ EX command  
 
 ##### To set functions **F5-F8** on=(1) or off=(0): **<f CAB BYTE1 [BYTE2]>** #####
- * "<" = Begin DCC++ EX command
- * "f" = (lower case f) This command is for a CAB,s function.
- * BYTE1:  176 + F5\*1 + F6\*2 + F7\*4 + F8\*8
+ * ``<`` = Begin DCC++ EX command
+ * ``f`` = (lower case f) This command is for a CAB,s function.
+ * ``BYTE1``:  176 + F5\*1 + F6\*2 + F7\*4 + F8\*8
   * ADD 176 + the ones you want **ON** together
   * Add 1 for F5 ON
   * Add 2 for F6 ON
   * Add 4 for F7 ON
   * Add 8 for F8 ON
   * 176 Alone Turns OFF **F5-F8**
- * BYTE2:  omitted
- * ">" = End DCC++ EX command  
+ * ``BYTE2``:  omitted
+ * ``>`` = End DCC++ EX command  
 
 ##### To set functions **F9-F12** on=(1) or off=(0): **<f CAB BYTE1 [BYTE2]>** #####
  *  "<" = Begin DCC++ EX command
@@ -510,6 +511,10 @@ This command is designed to offer faster verification of the value held in a CV 
     BYTE5:  optional fifth hexadecimal byte in the packet
 
     returns: NONE
+
+#### User Commands
+
+''<U>'' Is reserved for user commands.
 
 
 For more information please visit our webpage at [DCC++ EX Webpage](https://dcc-ex.github.io)
