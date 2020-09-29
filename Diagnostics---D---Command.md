@@ -26,6 +26,10 @@ temporarily removes this limit to allow the decoder more power. The normal limit
 is switched off with ``<0>`` or ``<0 PROG>``.
   
 
-# CAUTION THE FOLLOWING COMMAND MUST NOT BE USED WITH LOCOS ON THE TRACK. REALLY DON'T, JUST DON'T OK!
+# CAUTION THE FOLLOWING COMMAND MUST NOT BE USED WITH LOCOS ON THE TRACK. IT COULD REPROGRAM OR DAMAGE YOUR LOCOS!
 
-``<D DCC SLOW>`` This runs the DCC signal at 512 times slower than normal so you can watch a pretty LED blinking out the DCC waveform. It may be pretty but it could seriously mess with your locos.  Reset with ``<D DCC NORMAL>``.
+There may be a time if you are experiencing issues and we need to verify that a signal is being generated and sent to the motorboard. This test will allow you to see if the signal is varying without having to connect an oscilloscope or a packet analyzer.
+
+``<D DCC SLOW>`` This runs the DCC signal at 512 times slower than normal so you can watch a LED blinking out the DCC waveform. It's also fun to watch. But remember, to not place your locos on the track with this function running!
+
+Reset with ``<D DCC NORMAL>``.
