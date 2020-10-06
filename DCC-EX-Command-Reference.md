@@ -8,7 +8,7 @@
 * Engine Driver - Cellphone App WiFi Throttle  
 * The Command Line from a Serial Monitor like the Arduino Serial Monitor or Putty<br>
 * [DCC++ Controller Software](https://github.com/DccPlusPlus/Controller)<br>
-* [JMRI Railroad ControlSofware](http://www.jmri.org/)  
+* [JMRI Railroad Control Software](http://www.jmri.org/)  
 
 This reference explains the available command structure, and for commands that provide them, their responses. If you are testing your Command Station or writing your own control program, make sure you have the latest release of the [DCC++ EX Command Station Firmware](https://github.com/DCC-EX/CommandStation-EX).
 
@@ -17,7 +17,7 @@ You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/M
 
 ### SINGLE LETTER COMMANDS ###
  * **``<s>`` Lower Case "s"**: DCC++ EX CommandStation Status<br/>
-         RETURNS: Track power status,Throttle status, Turn-out status, and a version number.
+         RETURNS: Track powerstatus, Throttle status, Turn-out status, and a version number.
 
  * **``<0>`` Number Zero**: Turn Power **OFF** to tracks (Both Main & Programming).<br/> 
         RETURNS: **``<p0>``** Power to tracks OFF. (See extended power command below)
@@ -28,7 +28,7 @@ You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/M
  * **``<T>`` Upper Case T**: Lists all defined turnouts.<br/> 
         RETURNS: **``<H ID ADDRESS SUBADDRESS THROW>``** for each defined turnout or **``<X>``** if no turnouts defined.<br/>
         **ID** - ID assigned to the turnout<br/>
-        **ADDRESS, SUBADDRESS** - The two part address of the turnout. See this formula for how the address,subaddress pair is calculated<br/>
+        **ADDRESS, SUBADDRESS** - The two part address of the turnout. See this formula for how the address, subaddress pair is calculated<br/>
         **THROW** - False or a "0" is unthrown. True or "1" is thrown.
 
  * **``<S>`` Upper Case S**: Lists all defined sensors.<br/> 
