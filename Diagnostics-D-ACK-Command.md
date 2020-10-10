@@ -1,3 +1,6 @@
+Ack Diagnostics
+----------------
+
 When the ACK processing on the prog track does not work as expected, you may want to use the ``D ACK ON`` command in a serial command window. This is an example how to read CV8 with diagnostics on. You enter the first 2 lines. DCC-EX does not echo what you write, your serial command window may. With diag on you get the extra 11 lines of output. The last line is the answer, CV8=145:
 
 ```
@@ -26,3 +29,18 @@ The CURRENT should be over 60mA for a successful ACK and the length should be 60
 If you encounter problems with ACKs from the Decoder and you want help, the DCC-EX support will probably ask you to provide this kind of diagnostics.
 
 The two values of 1 after each other in the ``<R>`` command and in the ``<r>`` answer you can safely ignore.
+
+Ack Limit
+----------
+
+The Ack current limit is according to the DCC standard(s) set to 60mA. But as modern motors (N and Z scales) may have problems to draw that amount of current, you can adjust down that limit. Or if for some reasons your acks seem to be too "trigger happy" you can make it less sensitive.
+```
+<D ACK LIMIT 30>
+```
+would set the ack limit to 30mA. The custom ack limit will be effective until you restart the Command Station (it will not "stick" in EEPROM).
+
+To turn off the ack diagnoistics use any parameter that is not "ON" or "LIMIT".
+```
+<D ACK NOPE>
+```
+Diag messages off.
