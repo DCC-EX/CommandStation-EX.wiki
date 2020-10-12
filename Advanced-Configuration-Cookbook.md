@@ -13,7 +13,7 @@ In principle, follow these examples to avoid editing the main bulk of the C++ co
  
 [[Implementing turnouts via radio control]]
 
-[[HTTP/MQ handling]]
+[[Using a siding as a programming track]]
 
 [Controlling startup power settings](Cookbook-startup-power)
 
