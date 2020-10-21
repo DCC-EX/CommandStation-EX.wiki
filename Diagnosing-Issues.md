@@ -9,13 +9,12 @@ Yes, we need to start with the basics. If you have 12V DC or less connected to t
 * If you have one power supply, is it plugged into the wall and is it at least capable of delivering 2 Amps of current?
 * If you have two power supplies, see above for the Motor Controller board and add a 9V power supply for the Arduino of at least 1 Amp
 * Do you see a green led marked ```on``` glowing to indicate the Arduino has power? If not, there is a power issue
-* If you go into a Serial Monitor, like the one in the Arduino IDE, and type ```<1>``` and ```Enter```, do you see all 4 lights come on with an Arduino Motor Controller Board? If not, there is a problem with the software configuration or the connection between the Arduino and the Motor Shield
 
 ### Diagnosing and Testing ###
 
 1. Remove the Motor Shield ---we are going to test just the Arduino first.
 2. Download and install the most current version of [DCC++ EX Command Station](https://github.com/DCC-EX/CommandStation-EX)
-3. Open the Serial Monitor Window in the Arduino IDE and establish communication with the Arduino. You will need to set the serial data rate to 115200 baud and make sure you have set ````Both CR & NL``` from the dropdown so that commands are accepted. If you see gibberish (garbage characters), this is usually an indication that the baud rate is incorrect.
+3. Open the Serial Monitor Window in the Arduino IDE and establish communication with the Arduino. You will need to set the serial data rate to 115200 baud and make sure you have set ````Both CR & NL``` from the dropdown so that commands are accepted. If you see gibberish (garbage characters), this is usually an indication that the baud rate is incorrect. You should see "DCC-EX" and the software version as well as other log lines that mention WiFi. If you don't see anything in the log, it could be that the software did not upload correctly, or be an issue with the connection between your computer and the Arduino. Check your serial port and try a different USB cable.
 
 ###Testing the Arduino and Base Station code###
 
@@ -33,14 +32,15 @@ Now the fun part -- we are going to test the generation of the DCC signal itself
 
 If first two tests pass, then the Arduino is functioning correctly and it's time to test the Motor Shield.  
 
-1. Power down the Arudino  
-2. Install the Motor Shield, and make sure it has power, though do not connect to the tracks  
-3. Verify that all of the mappings are correct, and that the signals on the Motor Shield are properly being mapped to the enable and signals pins you identified above.  
+1. Power down the Arduino
+2. Install the Motor Shield, then connect power to your Arduino and the Motor Shield, though do not connect to the tracks. Verify that you have the correct supply going to the correct board 
+3. Verify that all the pins are properly seating in the headers and that they are aligned correctly and not shifted and off by one or more pins
+4. Verify that all of the mappings are correct for your motor shield. For an Arduino Motor Shield, you should not have changed any pin settings in the XXX file
 4. Open (or re-open) the Arduino Serial window  
 5. Send a ```<1>``` command.  
-6. All 4 lights next to the outputs of the Motor Shield should be on  
-7. Send a ```<D TEST>``` command to enter diagnostic mode  
-8. All 4 lights should now be blinking - the two attached to one output channel should blink in alternation, and the two attached to the other output channel should also blink in alternation.  
+6. All 4 lights next to the outputs of the Motor Shield should be on. If you see only output A or output B lit, then <what???
+7. MAKE SURE THERE ARE NO TRAINS ON YOUR TRACKS! Then send a ```<D DCC SLOW>``` command to enter diagnostic mode  
+8. All 4 lights should now be blinking - the two attached to the 'A' output channel should blink in alternation, and the two attached to the 'B' output channel should also blink in alternation.  
 
 If neither of the LEDs attached to one of the output channels comes on when you send a ```<1>``` command, this indicates you are not correctly mapping either the SIGNAL_ENABLE_PIN_MAIN or SIGNAL_ENABLE_PIN_PROG pins from the Arduino (depending on which output channel does not appear to be working). Make sure you did not change any of the default settings in the XXX file.
 
