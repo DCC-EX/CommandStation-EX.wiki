@@ -15,6 +15,8 @@ These commands can be entered directly via the USB serial console or through a W
 ``<D CMD ON|OFF>`` trace received JMRI commands.
 
 ``<D WIFI ON|OFF>`` trace Wifi protocol AT command conversation between Arduino and Wifi hardware.
+
+``<D ETHERNET ON|OFF>`` trace Ethernet conversation between Arduino and Ethernet hardware.
  
 ``<D WIT ON|OFF>`` trace WiThrottle protocol conversation of Engine Driver (or other WiThrottle device).
  
