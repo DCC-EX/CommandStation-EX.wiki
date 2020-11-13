@@ -514,7 +514,7 @@ This command is designed to offer faster verification of the value held in a CV 
 
 #### User Commands
 
-''<U>'' Is reserved for user commands.
+``<U>`` Is reserved for user commands.
 
 
 For more information please visit our webpage at [DCC++ EX Webpage](https://dcc-ex.github.io)
