@@ -418,6 +418,14 @@ Writes, without any verification, a single bit within a Configuration Variable B
 
 #### PROGRAMMING-PROGRAMMING TRACK ####
 
+##### WRITE LOCO ADDRESS TO ENGINE DECODER ON PROGRAMMING TRACK #####
+
+Writes, and then verifies, the address to decoder of an engine on the programming track.
+This involves clearing any consist and automatically setting a long or short address.  
+
+- Write loco address Format is: ```<W ADDRESS>```
+- **ADDRESS**: The loco address to be written (1-10239).  
+
 ##### WRITE CV BYTE TO ENGINE DECODER ON PROGRAMMING TRACK #####
 
 Writes, and then verifies, a Configuration Variable BYTE to the decoder of an engine on the programming track  
@@ -446,6 +454,12 @@ Writes, and then verifies, a Configuration Variable BIT to the decoder of an eng
 - **CALLBACKSUB**: A second arbitrary integer (0-32767) that is ignored by the Command Station and is simply echoed back in the output - useful for external programs (e.g. DCC++ EX Interface) that call this function.  
  * RETURNS: **< r CALLBACKNUM|CALLBACKSUB|CV BIT VALUE>**  
  * CV VALUE is a number from 0-1 as read from the requested CV bit, or -1 if verification read fails.  
+
+##### READ LOCO ADDRESS FROM ENGINE DECODER ON PROGRAMMING TRACK #####
+
+Reads the loco address from the decoder of an engine on the programming track.  
+
+- Read loco address Format is: ```<R>```  
 
 ##### READ CONFIGURATION VARIABLE BYTE FROM ENGINE DECODER ON PROGRAMMING TRACK #####
 
