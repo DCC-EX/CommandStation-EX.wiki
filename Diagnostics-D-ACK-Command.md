@@ -1,7 +1,11 @@
 Ack Diagnostics
 ----------------
 
-When the ACK processing on the prog track does not work as expected, you may want to use the ``D ACK ON`` command in a serial command window. This is an example how to read CV8 with diagnostics on. You enter the first 2 lines. DCC-EX does not echo what you write, your serial command window may. With diag on you get the extra 11 lines of output. The last line is the answer, CV8=145:
+When the ACK processing on the prog track does not work as expected, you may want to use the ``<D ACK ON>`` command in a serial command window to enable the extra diagnostics produced when the command station is attempting to interact with a loco on the programming track.
+  
+The output lines generated will depend on the kind of programming command you give. For example to set a cv requires only two interactions with the loco (set the value, verify the value) but reading a loco id with the ```<R>``` command involves reading the consist CV, the address-type bit and possibly two address bytes, perhaps as many as 30 individual DCC packets, each with an acknowledgement wait.
+ 
+ This is an example how to read CV8 with diagnostics on. You enter the first 2 lines. DCC-EX does not echo what you write, your serial command window may. With diagnostics on on you get the extra lines of output, possibly including an automatic power-on/off for the programming track. The last line is the answer, CV8=145:
 
 ```
 <D ACK ON>
@@ -20,9 +24,19 @@ VB cv=8 value=145 ACK-OK after 34mS max=639/1910mA pulse=6848uS
 Callback(145)
 <r1|1|8 145>
 ```
-Your output may show different formatting with respect to linefeeds. Here the deocder reports that bits 7, 4 and 0 are **not** Zero. That gives the value of ``10010001 = 145`` which is the manufacturer ID for Zimo. That value is checked in the ``VB`` line. For a successful read, the result of the verify bit and verify byte commands have to match, otherwise the value can nor be read. If you have problems reading decoders, you can compare the received values with the expected values. The format is:
+Your output may show different formatting with respect to linefeeds. Here the deocoder reports that bits 7, 4 and 0 are **not** Zero. That gives the value of ``10010001 = 145`` which is the manufacturer ID for Zimo. That value is checked in the ``VB`` line. For a successful read, the result of the verify bit and verify byte commands have to match, otherwise the value can nor be read. If you have problems reading decoders, you can compare the received values with the expected values. The format is:
 ```
 OPER cv=n bit=b ACK-FAIL/OK after WAITTIME mS max=INTERNALVAL / CURRENT mA pulse= PULSELENGTH uS
+```
+
+The OPER is the DCC operation that the Command Station is attempting:
+```
+    V0  verify a bit of a cv has the value 0
+    V1  verify a bit of a cv has the value 1
+    VB  verify a cv has a given value
+    W0  write a bit of a cv with the value 0
+    W1  write a bit of a cv with the value 0
+    WB  write a cv with a given value
 ```
 The CURRENT should be over 60mA for a successful ACK and the length should be 6000uS +-1000uS but because of Decoder variations from the standard DCC-EX has some extra pulse length margin.
 
@@ -41,6 +55,6 @@ would set the ack limit to 30mA. The custom ack limit will be effective until yo
 
 To turn off the ack diagnoistics use any parameter that is not "ON" or "LIMIT".
 ```
-<D ACK NOPE>
+<D ACK OFF>
 ```
 Diag messages off.
