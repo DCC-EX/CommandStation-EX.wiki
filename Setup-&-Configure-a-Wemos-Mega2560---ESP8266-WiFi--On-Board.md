@@ -16,8 +16,7 @@ Few Multiple Easy Steps;
 4) Set up Engine Driver Throttle
 
 Steps;
-1) downloaded the Flash Download Tool 3.8.5 nodencu-flasher
-& download the ESP8266_NONOS_AT_Bin_v1.7.4 Bin files found here
+1) downloaded the Flash Download Tool 3.8.5 nodencu-flasher & download the ESP8266_NONOS_AT_Bin_v1.7.4 Bin files found here
 https://wakwak2popo.wordpress.com/2021/01/05/flashing-at-command-set-on-combined-mega-8266-board/
 
 2) To Flash with ESP8266_NONOS_AT_Bin_v1.7.4 set the ESP section of the board with the USB unplugged. (no power)
@@ -74,8 +73,8 @@ It should show the ATMega2560 & ESP8266 WiFI communicating and assigning a
 xxx.xxx.x.xxx IP Address and Port 2560 to the new DCC++EX Command Station.
 
 4) Set your Smartphone WiFi to the same local SSID you entered into the DCC++EX config.h file
-Start your Smart Phone Engine Driver App and
-enter the XXX.XXX.X.XXX IP address assigned in the Arduino Serial Monitor above and Port 2560.
+Start your Smart Phone Engine Driver App and enter the XXX.XXX.X.XXX 
+IP address assigned in the Arduino Serial Monitor above and Port 2560.
 
 If the Engine driver fails to connect the first time with the Command Station just press the Mega's red Reset button and try the IP / Port connection again.
 
@@ -84,3 +83,4 @@ Note : This is an Operations only config, the Engine Driver Power button only po
 Function Keys are only local Default Function Settings, and are Not transferred from the JMRI Server Roster.
 
 Enjoy your New DCC++EX MEGA + WiFI On-Board Command Station
+
