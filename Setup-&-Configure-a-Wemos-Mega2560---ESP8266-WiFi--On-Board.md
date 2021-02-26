@@ -1,7 +1,7 @@
 
 DCC++EX Mega2560 + ESP8266 WiFI On-board.  A Standalone WiFi DCC Command Station.
 
-A Tested and proven Configuration:
+A Tested and proven Configuration.
 DCC++EX >= 3.0.3 
 Wemos ATmega2560+ESP8266WiFi Combo Board
 Deek Robot L298P Motor shield
