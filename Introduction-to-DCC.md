@@ -32,7 +32,7 @@ The typical DCC System consists of the following pieces:
 
 * __Booster__ - A Booster "boosts" or amplifies, the DCC signal to the proper voltage for the track. DCC++ EX already has a booster built-in to the Command Station, so you don't have to get one separately. On large layouts, other boosters may be required to inject power and signal to far parts of the layout.
 
-* __Decoder__ - You don't really need a decoder, per say, you just need locomotives and accessories that have them in them. The decoder is what decodes the DCC signal to read commands and then operates the motor, lights and sounds on the loco and turns on and off your accessories. Make sure when purchasing a loco that is "DCC Equipped" and not just "DCC Ready". DCC equipped means it has a DCC decoder installed. DCC ready means it is "plumbed" for a decoder. I other works is has space inside and the wiring or connector, but you would have to buy the decoder separately and install it yourself.
+* __Decoder__ - You don't really need a decoder, per say, you just need locomotives and accessories that already have one in them. The decoder is what decodes the DCC signal to read commands and then operates the motor, lights and sounds on the loco and turns on and off your accessories. Make sure when purchasing a loco that is "DCC Equipped" and not just "DCC Ready". DCC equipped means it has a DCC decoder installed. DCC Ready means it is "plumbed" for a decoder. In other words it has space inside and the wiring or connector to accommodate and easily add a decoder into it, but you would have to buy the decoder separately and install it yourself.
 
 ## Learn More
 -----------
