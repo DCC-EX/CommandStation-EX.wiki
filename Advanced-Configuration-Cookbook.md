@@ -23,4 +23,4 @@ In principle, follow these examples to avoid editing the main bulk of the C++ co
 
 [[Signal sync with turnouts]] 
 
-[[Set up & Configure a Wemos Mega2560 + ESP8266 WiFi Board]]
+[[Setup & Configure a Wemos Mega2560 + ESP8266 WiFi  On-Board]]
