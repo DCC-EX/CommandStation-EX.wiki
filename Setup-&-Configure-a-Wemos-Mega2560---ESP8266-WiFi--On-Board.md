@@ -65,12 +65,11 @@ Disconnect USB cable
 Reset dip switches 1,2,3,4 on .. 5,6,7,8 off
 (Leave the TX/RX dips on RXD3 TXD3)
 
-Power up the Arduino ATMega+ESP8266WiFi board by Either a USB cable.
-Note: {For Standalone Operations (no USB) you can use a 7-12vdc power supply in the Arduino 2.1mm female barrel.}
-
-When powered on through a USB cable, check the Arduino IDE Tools > Serial Monitor.
+Power up the Arduino ATMega + ESP8266 WiFi board by a USB cable and check the Arduino IDE Tools > Serial Monitor.
 It should show the ATMega2560 & ESP8266 WiFI communicating and assigning a
 xxx.xxx.x.xxx IP Address and Port 2560 to the new DCC++EX Command Station.
+
+Note: {For Standalone Operations you can use a 7-12vdc power supply in the Arduino 2.1mm female barrel instead of using a USB cable.}
 
 4) Set your Smartphone WiFi to the same local SSID you entered into the DCC++EX config.h file
 Start your Smart Phone Engine Driver App and enter the XXX.XXX.X.XXX 
