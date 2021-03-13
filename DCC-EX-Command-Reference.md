@@ -52,6 +52,8 @@ You can view and edit this code in the [Arduino IDE](https://www.arduino.cc/en/M
      **(NOTE:There is NO Un-Delete)**
  
  * **``<D>`` Upper Case D**: Please See [Diagnostics-``<D>``-Command Page](https://github.com/DccPlusPlus/BaseStation/wiki/Diagnostics---D---Command)
+
+* **``<9>`` ESTOP ALL (Send emergency stop to all locos on the main track)
   
  * There are a few other Debugging commands that should only be used by advanced users (Potentially Harmful if not used correctly).
 
@@ -98,6 +100,16 @@ RETURNS: **``<T 1 20 1>``** if the command was successful, meaning :
 **``20``** = set to speed 20  
 **``1``** = forward direction  
 **``<``** = End DCC++ EX command
+
+#### FORGET LOCO ####
+
+ * **``<! [CAB]>``** - Forgets one or all locos. The "CAB" parameter is optional. Once you send a throttle command to any loco, throttle commands to that loco will continue to be sent to the track. If you remove the loco, or for testing purposes need to clear the loco from repeating messages to the track, you can use this command. Sending ``<! CAB>`` will forget/clear that loco. Sending ``<!>`` will clear all the locos. This doesn't do anything destructive or erase any loco settings, it just clears the speed reminders from being sent to the track. As soon as a controller sends another throttle command, it will go back to repeating those commands.
+
+Examples:
+
+  **``<! 74>``** - Forgets loco at address 74<br>
+  **``<!>``** - Forgets all locos<br>
+
 
 #### CAB FUNCTIONS ####
 
@@ -508,6 +520,7 @@ This command is designed to offer faster verification of the value held in a CV 
  * **&lt;D WIFI 1|0&gt;** Enables Wifi diagnostics
  * **&lt;D WIT 0|1&gt;** Enables Withrottle diagnostics
  * **&lt;D TEST|NORMAL&gt;** DCC Signal Diagnostics (See **[Diagnosing Issues](https://github.com/DCC-EX/CommandStation-EX/wiki/Diagnosing-Issues)** for more help)
+ * **&lt;D RESET&gt;** Reset/Reboot the Command Station
 
 #### SEND PACKET TO THE TRACK ####
 
