@@ -8,6 +8,8 @@ These commands can be entered directly via the USB serial console or through a W
 
 ``<D RAM>`` Displays the free RAM on your Arduino. 
 
+``<D RESET>`` Resets the Command Station
+
 ## The following commands turn ON(1) or OFF(0) various diagnostic traces  
 
 ``<D ACK ON|OFF>`` trace DCC ACK processing when reading/writing on the prog track. [[Diagnostics D ACK Command]]
