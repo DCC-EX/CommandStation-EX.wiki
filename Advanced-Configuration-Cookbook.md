@@ -7,7 +7,6 @@ In principle, follow these examples to avoid editing the main bulk of the C++ co
 
 [Using a non standard Motor Shield configuration](Cookbook-Using-a-non-standard-Motor-Shield-configuration)
 
-[Using an alternative Arduino Timer](Cookbook-Using-Alternative-Timer)
 
 [Connecting a secondary command source](Cookbook-Connecting-Secondary-Command-Source)
  
