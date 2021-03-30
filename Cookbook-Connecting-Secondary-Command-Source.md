@@ -12,7 +12,7 @@ Serial1.begin(115200);
 ... 
 
 serialParser.loop(Serial);
-serialParser1.loop(Serial1);
+serial1Parser.loop(Serial1);
 
 ```
 
