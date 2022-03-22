@@ -12,10 +12,6 @@ There are lots of resources in addition to the web page and this Wiki. You can d
 
 **[What is DCC++ EX](https://github.com/DCC-EX/CommandStation-EX/wiki/What-is-DCC-EX)** - Describes our DCC system.  
 
-**[What is DCC++ EX CommandStation](https://github.com/DCC-EX/CommandStation-EX/wiki/What-is-DCC--Plus-Plus-BaseStation)** - This is about the Hardware that Hooks to the Tracks.  
-
-**[Getting Started with DCC++ Guide](https://github.com/DCC-EX/CommandStation-EX/wiki/Getting-Started-With-DCC---Hardware)** - A step by step guide to installing the software on a Arduino.  
-
 **[Diagnostics-< D >-Command Page](https://github.com/DCC-EX/CommandStation-EX/wiki/Diagnostics---D---Command)** - A self help page if things are not working quite right.  
 
 **[DCC++ CommandStation Commands](https://github.com/DCC-EX/CommandStation-EX/wiki/DCC-EX-Command-Reference)** - Descriptions of the DCC++ CommandStation Commands.  
